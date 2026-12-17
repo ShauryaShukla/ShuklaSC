@@ -32,6 +32,7 @@ export function startModelView(canvas, name, button, still, onReady) {
       model = m;
       canvas.closest("figure").classList.remove("loading-model");
       scene.add(m.root);
+      if (name === "clamp") m.root.rotation.set(Math.PI / 2, Math.PI / 4, 0);   // the way it sits on the hull, pods at the bottom
       for (const k of [0, 1]) {
         m.apart(k);
         m.root.updateMatrixWorld(true);

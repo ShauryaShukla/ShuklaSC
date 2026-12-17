@@ -8,10 +8,11 @@
 <meta name="theme-color" content="#121d16">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="images/pond-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="preload" as="image" href="images/pond-tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="images/pond-mid.webp" media="(min-aspect-ratio: 13/20) and (max-aspect-ratio: 999/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="images/pond-tall.webp" media="(max-aspect-ratio: 649/1000)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Tektur:wdth,wght@75..100,500..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <!-- With scripts on, the page shows one tab at a time. Without them, everything is on one page. -->
 <script>document.documentElement.classList.add("js")</script>
@@ -53,16 +54,25 @@
 <!-- ==================== Home ==================== -->
 <section class="tab hero" id="home">
   <picture class="pond">
-    <source media="(max-aspect-ratio: 1/1)" srcset="images/pond-tall.webp" width="1200" height="2000">
-    <img src="images/pond-wide.webp" width="2560" height="1440" fetchpriority="high" alt="An impressionist painting of my robotic hand rising out of a lily pond in front of a neon sun. Gears and hex nuts float among the water lilies, between glowing circuit traces.">
+    <source media="(max-aspect-ratio: 649/1000)" srcset="images/pond-tall.webp" width="1200" height="2000">
+    <source media="(max-aspect-ratio: 999/1000)" srcset="images/pond-mid.webp" width="1600" height="2000">
+    <img src="images/pond-wide.webp" width="2560" height="1440" fetchpriority="high" alt="An impressionist painting of my robotic hand standing in a lily pond in front of a neon sun. Circuit lines run over the water between lily pads shaped like gears and hex nuts.">
   </picture>
   <div class="hello">
     <h1 class="flex">Shaurya Shukla</h1>
     <p class="lead">I design, build and program robots, from the first sketch to the last line of firmware.</p>
     <p class="where">Mechatronics engineering at Texas A&amp;M, class of 2027</p>
-    <p class="go"><a class="btn" href="#projects">See my projects</a><a class="btn quiet" href="#contact">Grab my business card</a></p>
-    <p class="more"><a href="#about">About me</a><a href="#experience">Experience</a><a href="#resume">Resume</a></p>
   </div>
+  <!-- Each link lies on its lily pad in the painting. Where the pads are: .lily in site.css -->
+  <nav class="float" aria-label="The lily pads">
+    <div class="raft">
+      <a class="lily l-about" href="#about"><span>About me</span></a>
+      <a class="lily l-experience" href="#experience"><span>Experience</span></a>
+      <a class="lily l-resume" href="#resume"><span>Resume</span></a>
+      <a class="lily l-projects" href="#projects"><span>See my projects</span></a>
+      <a class="lily l-contact" href="#contact"><span>Grab my business&nbsp;card</span></a>
+    </div>
+  </nav>
 </section>
 
 <!-- ==================== Projects ==================== -->
@@ -70,23 +80,23 @@
 <div class="list" id="index" data-stop="All projects">
   <h2 class="flex" id="projects-title">Projects</h2>
   <ul class="pads">
-    <li class="p-hand"><a href="#hand"><span class="pad" style="--at:35deg"><img src="images/pad-hand.webp" width="800" height="800" loading="lazy" alt=""></span><b>Robotic hand</b><span class="what">11 servos, tendon driven. Judges' Choice of 20&nbsp;teams</span><i>2026</i></a></li>
-    <li class="p-drink"><a href="#drink"><span class="pad" style="--at:72deg"><img src="images/pad-drink.webp" width="800" height="800" loading="lazy" alt=""></span><b>Drink machine</b><span class="what">Senior capstone with Kurtain Robotics</span><i>Now</i></a></li>
-    <li class="p-robomaster"><a href="#robomaster"><span class="pad" style="--at:130deg"><img src="images/pad-robomaster.webp" width="800" height="800" loading="lazy" alt=""></span><b>RoboMaster drone</b><span class="what">Frame design lead. 20% lighter</span><i>2025</i></a></li>
-    <li class="p-bevbot"><a href="#bevbot"><span class="pad" style="--at:205deg"><img src="images/pad-bevbot.webp" width="800" height="800" loading="lazy" alt=""></span><b>BevBot</b><span class="what">A robot that fetches your drink from the fridge</span><i>2026</i></a></li>
-    <li class="p-usv"><a href="#usv"><span class="pad" style="--at:200deg"><img src="images/pad-usv.webp" width="800" height="800" loading="lazy" alt=""></span><b>Race boat</b><span class="what">First of 8 teams, by 10 seconds</span><i>2024</i></a></li>
-    <li class="p-face"><a href="#face"><span class="pad" style="--at:250deg"><img src="images/pad-face.webp" width="800" height="800" loading="lazy" alt=""></span><b>Face-tracking camera</b><span class="what">A modular camera unit for drones</span><i>2025</i></a></li>
-    <li class="p-radar"><a href="#radar"><span class="pad" style="--at:165deg"><img src="images/pad-radar.webp" width="800" height="800" loading="lazy" alt=""></span><b>Radar-scanning drone</b><span class="what">Research. Scans buildings for HVAC and electrical parts</span><i>Now</i></a></li>
+    <li class="p-hand"><a href="#hand"><span class="pad"><img src="images/pad-hand.webp" width="800" height="800" loading="lazy" alt=""></span><b>Robotic hand</b><span class="what">11 servos, tendon driven. Judges' Choice of 20&nbsp;teams</span><i>2026</i></a></li>
+    <li class="p-drink"><a href="#drink"><span class="pad"><img src="images/pad-drink.webp" width="800" height="800" loading="lazy" alt=""></span><b>Drink machine</b><span class="what">Seven ingredients, one PLC. Senior capstone with Kurtin Robotics</span><i>Now</i></a></li>
+    <li class="p-robomaster"><a href="#robomaster"><span class="pad"><img src="images/pad-robomaster.webp" width="800" height="800" loading="lazy" alt=""></span><b>RoboMaster drone</b><span class="what">Frame design lead. 20% lighter</span><i>2025</i></a></li>
+    <li class="p-bevbot"><a href="#bevbot"><span class="pad"><img src="images/pad-bevbot.webp" width="800" height="800" loading="lazy" alt=""></span><b>BevBot</b><span class="what">A robot that fetches your drink from the fridge</span><i>2026</i></a></li>
+    <li class="p-usv"><a href="#usv"><span class="pad"><img src="images/pad-usv.webp" width="800" height="800" loading="lazy" alt=""></span><b>ABS SMART Robotics boat</b><span class="what">First of 8 teams, by 10 seconds</span><i>2024</i></a></li>
+    <li class="p-face"><a href="#face"><span class="pad"><img src="images/pad-face.webp" width="800" height="800" loading="lazy" alt=""></span><b>Face-tracking camera</b><span class="what">OpenCV, an ESP32 and our own PID loop</span><i>2025</i></a></li>
+    <li class="p-radar"><a href="#radar"><span class="pad"><img src="images/pad-radar.webp" width="800" height="800" loading="lazy" alt=""></span><b>Radar-scanning drone</b><span class="what">Research. Built from scratch to fly itself with ArduPilot</span><i>Now</i></a></li>
     <li class="p-school"><h3>School projects</h3><p>Three builds from my mechatronics classes.</p></li>
-    <li class="p-coil"><a href="#coil"><span class="pad" style="--at:15deg"><img src="images/pad-coil.webp" width="800" height="800" loading="lazy" alt=""></span><b>Coil gun</b><span class="what">Modeled twice, then built and measured</span><i>2025</i></a></li>
-    <li class="p-simon"><a href="#simon"><span class="pad" style="--at:285deg"><img src="images/pad-simon.webp" width="800" height="800" loading="lazy" alt=""></span><b>Simon Says</b><span class="what">A memory game in ARM assembly and C</span><i>2025</i></a></li>
-    <li class="p-feeder"><a href="#feeder"><span class="pad" style="--at:110deg"><img src="images/pad-feeder.webp" width="800" height="800" loading="lazy" alt=""></span><b>Pet feeder</b><span class="what">Timed, motor driven, 3D printed</span><i>2025</i></a></li>
+    <li class="p-coil"><a href="#coil"><span class="pad"><img src="images/pad-coil.webp" width="800" height="800" loading="lazy" alt=""></span><b>Coil gun</b><span class="what">Modeled twice, then built and measured</span><i>2025</i></a></li>
+    <li class="p-simon"><a href="#simon"><span class="pad"><img src="images/pad-simon.webp" width="800" height="800" loading="lazy" alt=""></span><b>Simon Says</b><span class="what">A memory game in ARM assembly and C</span><i>2025</i></a></li>
+    <li class="p-feeder"><a href="#feeder"><span class="pad"><img src="images/pad-feeder.webp" width="800" height="800" loading="lazy" alt=""></span><b>Pet feeder</b><span class="what">Timed, motor driven, 3D printed</span><i>2025</i></a></li>
   </ul>
 </div>
 
-<article class="job ink" id="hand" data-stop="Robotic hand">
-  <figure class="pic tall" data-model="hand">
-    <img src="images/hand-holding.jpg" srcset="images/small/hand-holding.jpg 640w, images/hand-holding.jpg 1400w" sizes="(min-width: 900px) 52vw, 94vw" width="1400" height="1050" loading="lazy" alt="Me holding the finished robotic hand">
+<article class="job" id="hand" data-stop="Robotic hand">
+  <figure class="pic cut tall" data-model="hand">
+    <img src="images/still-hand.webp" width="1200" height="1440" loading="lazy" alt="The robotic hand in CAD: cream fingers and palm, a black wrist and a green forearm full of servos">
     <div class="controls" hidden>
       <button type="button" data-pose="open" aria-pressed="true">Open</button>
       <button type="button" data-pose="fist" aria-pressed="false">Fist</button>
@@ -101,7 +111,8 @@
     <p class="when">NSF HAND ERC Dexterous Design Challenge, April 2026</p>
     <p>An 11-degree-of-freedom hand: each finger and the thumb curl, each one splays, and the wrist bends. I became the sole designer and builder after the team shrank.</p>
     <p class="win">It won Judges' Choice out of 20&nbsp;teams in the challenge's first year.</p>
-    <p><strong>My part:</strong> the CAD for the finger, palm, wrist and forearm, plus the electronics and the wiring. The palm reached version 56 in Fusion, the forearm brackets 54 and the finger 51.</p>
+    <p><strong>My part:</strong> the CAD for the finger, palm, wrist and forearm, plus the electronics and the wiring.</p>
+    <dl class="spec"><div><dt>Degrees of freedom</dt><dd>11</dd></div><div><dt>Palm versions in Fusion</dt><dd>56</dd></div><div><dt>Finger versions</dt><dd>51</dd></div></dl>
     <details>
       <summary>How it works</summary>
       <h4>Built like a real hand</h4>
@@ -114,17 +125,18 @@
     <p class="tools">Fusion 360, SolidWorks, Arduino, C++, PCA9685, 3D printing, servo and tendon actuation</p>
   </div>
   <div class="shots">
-    <a style="--ar:0.75" href="images/hand-bench.jpg"><img src="images/small/hand-bench.jpg" width="640" height="853" loading="lazy" alt="The hand on the bench, wired up"><span>On the bench mid-build, with every tendon and servo lead wired</span></a>
-    <a style="--ar:0.75" href="images/hand-showcase.jpg"><img src="images/small/hand-showcase.jpg" width="640" height="853" loading="lazy" alt="The hand at the showcase"><span>At the showcase table</span></a>
-    <a style="--ar:1.339" href="images/hand-lab.jpg"><img src="images/small/hand-lab.jpg" width="640" height="478" loading="lazy" alt="Working on the hand in the lab"><span>Tuning it in the lab</span></a>
     <a style="--ar:1.347" href="images/hand-forearm.png"><img src="images/small/hand-forearm.png" width="640" height="475" loading="lazy" alt="The full hand assembly in Fusion, with the servo bays in the forearm"><span>The whole arm: five finger servos in the forearm, the wrist servo behind the palm</span></a>
     <a style="--ar:1.231" href="images/hand-palm.png"><img src="images/small/hand-palm.png" width="640" height="520" loading="lazy" alt="The palm with a test finger and the thumb"><span>The palm with a test finger and the thumb, each on its own splay servo</span></a>
     <a style="--ar:1.133" href="images/hand-finger-test.png"><img src="images/small/hand-finger-test.png" width="640" height="565" loading="lazy" alt="The finger test rig on the forearm"><span>The connection test: one finger and the thumb on the forearm frame</span></a>
     <a style="--ar:0.428" href="images/hand-top.png"><img src="images/small/hand-top.png" width="470" height="1099" loading="lazy" alt="The hand from above"><span>From above: the palm's arc and the forearm's servo bays</span></a>
+    <a style="--ar:0.75" href="images/hand-bench.jpg"><img src="images/small/hand-bench.jpg" width="640" height="853" loading="lazy" alt="The hand on the bench, wired up"><span>On the bench mid-build, with every tendon and servo lead wired</span></a>
+    <a style="--ar:0.75" href="images/hand-showcase.jpg"><img src="images/small/hand-showcase.jpg" width="640" height="853" loading="lazy" alt="The hand at the showcase"><span>At the showcase table</span></a>
+    <a style="--ar:1.339" href="images/hand-lab.jpg"><img src="images/small/hand-lab.jpg" width="640" height="478" loading="lazy" alt="Working on the hand in the lab"><span>Tuning it in the lab</span></a>
+    <a style="--ar:1.333" href="images/hand-holding.jpg"><img src="images/small/hand-holding.jpg" width="640" height="480" loading="lazy" alt="Me holding the finished robotic hand"><span>The finished hand</span></a>
   </div>
 </article>
 
-<article class="job moss flip" id="drink" data-stop="Drink machine">
+<article class="job flip" id="drink" data-stop="Drink machine">
   <figure class="pic cut" data-model="drinkBase">
     <img src="images/still-drink.webp" width="1400" height="1120" loading="lazy" alt="The drink machine's base in CAD: an aluminum frame with shelves of pumps, a control cabinet and kegs">
     <div class="controls" hidden>
@@ -136,15 +148,39 @@
   </figure>
   <div class="words">
     <h3>Modular PLC drink machine</h3>
-    <p class="when">Senior capstone for Kurtain Robotics, in progress</p>
-    <p>A mini-fridge-sized machine for a Houston company that makes sodas and mocktails, on a $5,000 to $10,000 budget. The chassis is modular, and its casing lifts off to show the internals.</p>
-    <p><strong>My part:</strong> I'm the project manager, leading the team that designs and builds it.</p>
-    <p class="tools">PLC programming, SolidWorks, Fusion 360, sheet metal</p>
+    <p class="when">Senior capstone for Kurtin Robotics, team of five, August 2026 to April 2027</p>
+    <p>A mini-fridge-sized machine that pours sodas and mocktails to order for a robotics company in Spring, Texas. Guests pick a drink on a touchscreen, and a PLC chills, measures and pours it. We're in the design phase now, and the build comes next.</p>
+    <p><strong>My part:</strong> I'm the project manager. I also lead the dispensing and refrigeration subteams, set the rules we pick parts by, and work on the CAD.</p>
+    <dl class="spec"><div><dt>Ingredient channels</dt><dd>7</dd></div><div><dt>Target for a 12 oz pour</dt><dd>30 s</dd></div><div><dt>Cold tanks held at</dt><dd>1 to 5 °C</dd></div></dl>
+    <details>
+      <summary>How it works</summary>
+      <h4>Controls</h4>
+      <p>An AutomationDirect Productivity P1-550 PLC runs the machine in structured text, with a C-more touchscreen wired straight to it over Ethernet. Before any valve opens, the PLC checks that the order is new, the cup is in place, the doors are shut, the safety circuit is ready and there's enough of every ingredient. Each order carries an ID that it accepts only once, so tapping twice can't pour twice.</p>
+      <h4>Dispensing</h4>
+      <p>Seven channels, each with its own pump and 24 V solenoid valve. Load cells under the tanks and the cup weigh the pour, and the PLC closes the channel if it runs more than 10% over. The target is every ingredient within 10% or 3 mL.</p>
+      <h4>Refrigeration</h4>
+      <p>We sized the cooling for the worst case: 10 liters taken from a hot day's 97 °F down to 40 °F in about four hours, roughly a 123 W load. The tanks sit in an insulated cold box with a condensing unit, and temperature probes report to the PLC. Bench tests for cooling, airflow, frost and the dispense lines come before the full build.</p>
+      <h4>Safety</h4>
+      <p>The emergency stop and the door switches run through their own safety relay, so they don't depend on software. Dispensing has to stop within half a second. If the screen loses the PLC for more than two seconds, the pumps stop and the valves close. After a fault, the machine waits for a new order.</p>
+      <h4>Frame</h4>
+      <p>30-series aluminum extrusion with laser-cut sheet metal. We modeled two layouts: a main frame with four tanks on a weighing plate, and a base tower with all seven tanks on a refrigerated drawer that slides out for refills.</p>
+      <h4>Running the project</h4>
+      <p>126 tasks, nine milestones and a $10,000 budget. I keep the critical path in a Gantt chart and slice it into two-week sprints in Jira.</p>
+    </details>
+    <p class="tools">Productivity PLC, C-more HMI, structured text, Python, load cells, refrigeration, Fusion 360, SolidWorks, sheet metal, Jira</p>
+  </div>
+  <div class="shots">
+    <a style="--ar:1.035" href="images/drink-tower.jpg"><img src="images/small/drink-tower.jpg" width="800" height="773" loading="lazy" alt="The base tower in Fusion"><span>The base tower: cold box in the middle, condensing unit underneath, controls on top</span></a>
+    <a style="--ar:1.235" href="images/drink-exploded.jpg"><img src="images/small/drink-exploded.jpg" width="800" height="648" loading="lazy" alt="The base tower taken apart in Fusion"><span>Taken apart: frame, cold box, pumps and valves, control box</span></a>
+    <a style="--ar:1.227" href="images/drink-drawer.jpg"><img src="images/small/drink-drawer.jpg" width="800" height="652" loading="lazy" alt="Seven tanks on a drawer, pulled out of the cold box"><span>The seven tanks slide out on a drawer</span></a>
+    <a style="--ar:0.988" href="images/drink-lines.jpg"><img src="images/small/drink-lines.jpg" width="790" height="800" loading="lazy" alt="The machine from above with the top off"><span>With the top off: seven pumps and valves over the cold box</span></a>
+    <a style="--ar:1.024" href="images/drink-rear.jpg"><img src="images/small/drink-rear.jpg" width="800" height="781" loading="lazy" alt="The back of the machine"><span>The vented rear bay</span></a>
+    <a style="--ar:0.833" href="images/drink-main.jpg"><img src="images/small/drink-main.jpg" width="666" height="800" loading="lazy" alt="The main frame with a wood top"><span>The other layout: a main frame with four tanks</span></a>
   </div>
 </article>
 
-<article class="job sage" id="robomaster" data-stop="RoboMaster drone">
-  <figure class="pic tall" data-model="drone"><img src="images/robomaster-drone.jpg" srcset="images/small/robomaster-drone.jpg 640w, images/robomaster-drone.jpg 1050w" sizes="(min-width: 900px) 52vw, 94vw" width="1050" height="1400" loading="lazy" alt="The RoboMaster drone frame, built, with its four prop guards"></figure>
+<article class="job" id="robomaster" data-stop="RoboMaster drone">
+  <figure class="pic cut" data-model="drone"><img src="images/still-drone.webp" width="1500" height="900" loading="lazy" alt="The RoboMaster drone in CAD: a carbon frame with four ringed propellers"></figure>
   <div class="words">
     <h3>RoboMaster competition drone</h3>
     <p class="when">Frame design lead, TAMU RoboMasters, August 2024 to April 2025</p>
@@ -154,9 +190,12 @@
     <p>The team was set to compete at the championship in China before federal funding cuts.</p>
     <p class="tools">Fusion 360, Onshape, carbon fiber, frame and load design</p>
   </div>
+  <div class="shots">
+    <a style="--ar:0.75" href="images/robomaster-drone.jpg"><img src="images/small/robomaster-drone.jpg" width="640" height="853" loading="lazy" alt="The RoboMaster drone frame, built, with its four prop guards"><span>The frame, built, with its four prop guards</span></a>
+  </div>
 </article>
 
-<article class="job ink flip" id="bevbot" data-stop="BevBot">
+<article class="job flip" id="bevbot" data-stop="BevBot">
   <figure class="pic tall"><img src="images/bevbot-claw.jpg" srcset="images/small/bevbot-claw.jpg 640w, images/bevbot-claw.jpg 900w" sizes="(min-width: 900px) 52vw, 94vw" width="900" height="1200" loading="lazy" alt="BevBot's 3D-printed claw on its cascading lift"></figure>
   <div class="words">
     <h3>BevBot, a <span class="nb">drink-fetching</span> robot</h3>
@@ -177,62 +216,92 @@
   </div>
   <div class="shots">
     <a style="--ar:1" href="images/bevbot-map.png"><img src="images/small/bevbot-map.png" width="600" height="600" loading="lazy" alt="The LiDAR map of the room"><span>The LiDAR map the robot drives by</span></a>
+    <video style="--ar:0.564" src="images/clip-bevbot.webm" poster="images/clip-bevbot.jpg" width="406" height="720" muted loop playsinline controls preload="none" aria-label="BevBot raising its lift"></video>
   </div>
 </article>
 
-<div class="pair moss" id="more" data-stop="Boat and camera">
-  <article class="job" id="usv">
-    <figure class="pic" data-model="clamp"><img src="images/usv-holding.jpg" srcset="images/small/usv-holding.jpg 640w, images/usv-holding.jpg 1050w" sizes="(min-width: 900px) 52vw, 94vw" width="1050" height="1400" loading="lazy" alt="Me holding the shark-painted boat at the race"></figure>
-    <div class="words">
-      <h3>Race boat propulsion</h3>
-      <p class="when">ABS SMART Robotics USV Race, Galveston, February to May 2024</p>
-      <p>An uncrewed surface vessel with a 3D-printed hull painted like a shark. I designed its propulsion on a $100 budget, including the ring that grips the hull and holds both thrusters underneath it.</p>
-      <p class="win">I led the driving team to first of 8 teams, by 10 seconds. We passed all four gates and won the Art &amp; Aesthetics Design Award.</p>
-      <p class="tools">CAD, 3D printing, propulsion design</p>
-    </div>
-    <div class="shots">
-      <a style="--ar:0.75" href="images/usv-galveston.jpg"><img src="images/small/usv-galveston.jpg" width="640" height="853" loading="lazy" alt="The boat on display at Texas A&amp;M Galveston"><span>The finished boat at Texas A&amp;M Galveston</span></a>
-      <a style="--ar:0.75" href="images/usv-pool-test.jpg"><img src="images/small/usv-pool-test.jpg" width="640" height="853" loading="lazy" alt="The boat before a pool test"><span>Before a pool test</span></a>
-      <a style="--ar:1.333" href="images/usv-team.jpg"><img src="images/small/usv-team.jpg" width="640" height="480" loading="lazy" alt="The team on the shore"><span>The team, first of eight</span></a>
-      <a style="--ar:0.75" href="images/usv-cad.jpg"><img src="images/small/usv-cad.jpg" width="640" height="853" loading="lazy" alt="The thruster clamp in CAD"><span>The clamp and thruster pods in CAD</span></a>
-    </div>
-  </article>
-  <article class="job" id="face">
-    <figure class="pic disc"><img src="images/pad-face.webp" width="800" height="800" loading="lazy" alt="A painting of a head against the sun, with a tracking frame around it and a small drone above"></figure>
-    <div class="words">
-      <h3>Face-tracking drone camera</h3>
-      <p class="when">August 2024 to February 2025, team of two</p>
-      <p class="say">A camera unit that finds faces with OpenCV, talks over an ESP32, and bolts together from modular parts to fit different drones.</p>
-      <p>I led the team.</p>
-      <p class="tools">Python, C, OpenCV, ESP32, SolidWorks, Onshape</p>
-    </div>
-  </article>
-</div>
+<article class="job" id="usv" data-stop="ABS SMART boat">
+  <figure class="pic cut" data-model="clamp"><img src="images/still-clamp.webp" width="1400" height="1050" loading="lazy" alt="The boat's thruster mount in CAD: a split ring with a thruster pod on each lower side"></figure>
+  <div class="words">
+    <h3>ABS SMART Robotics USV</h3>
+    <p class="when">Uncrewed boat race, Galveston, February to May 2024</p>
+    <p>A 3D-printed race boat painted like a shark. I designed its propulsion on a $100 budget, around one idea: keep the weight low, so the motors always stay under the water.</p>
+    <p class="win">I led the driving team to first of 8 teams, by 10 seconds. We passed all four gates and won the Art &amp; Aesthetics Design Award.</p>
+    <details>
+      <summary>How I designed it</summary>
+      <h4>Weight goes low</h4>
+      <p>I started with the center of weight calculations and kept everything heavy as low as I could. When a wave tips the hull, that low weight rolls it back upright, so both thrusters stay underneath and keep pushing water instead of air.</p>
+      <h4>One ring holds everything</h4>
+      <p>The hull is a tube, so the mount is a split ring that bolts around it, with a thruster pod on each lower side. One part sets the angle, the spacing and the depth of both motors.</p>
+      <h4>It can't slip, even wet</h4>
+      <p>I added grooves to the ring for rubber inserts. The rubber grips the hull, and it works like a seal: if water gets in, the ring still holds. The CAD here doesn't show the grooves.</p>
+    </details>
+    <p class="tools">Onshape, 3D printing, center of weight calculations, propulsion design</p>
+  </div>
+  <div class="shots">
+    <a style="--ar:0.75" href="images/usv-cad.jpg"><img src="images/small/usv-cad.jpg" width="640" height="853" loading="lazy" alt="The thruster clamp in CAD"><span>The clamp and thruster pods in CAD</span></a>
+    <a style="--ar:0.75" href="images/usv-galveston.jpg"><img src="images/small/usv-galveston.jpg" width="640" height="853" loading="lazy" alt="The boat on display at Texas A&amp;M Galveston"><span>The finished boat at Texas A&amp;M Galveston</span></a>
+    <a style="--ar:0.75" href="images/usv-pool-test.jpg"><img src="images/small/usv-pool-test.jpg" width="640" height="853" loading="lazy" alt="The boat before a pool test"><span>Before a pool test</span></a>
+    <a style="--ar:1.333" href="images/usv-team.jpg"><img src="images/small/usv-team.jpg" width="640" height="480" loading="lazy" alt="The team on the shore"><span>The team, first of eight</span></a>
+    <a style="--ar:0.75" href="images/usv-holding.jpg"><img src="images/small/usv-holding.jpg" width="640" height="853" loading="lazy" alt="Me holding the shark-painted boat at the race"><span>Race day</span></a>
+  </div>
+</article>
 
-<div class="pair told ink" id="research" data-stop="Research">
+<article class="job flip" id="face" data-stop="Face tracking">
+  <figure class="pic disc"><img src="images/pad-face.webp" width="800" height="800" loading="lazy" alt="A painting of a head against the sun, with a tracking frame around it and a small drone above"></figure>
+  <div class="words">
+    <h3>Face-tracking drone camera</h3>
+    <p class="when">Team lead, team of two, August 2024 to February 2025</p>
+    <p>A camera unit that finds a face and keeps it in the middle of the picture. It bolts together from modular parts, so it fits different drones.</p>
+    <p><strong>My part:</strong> I led the team, and we did our own PID tuning to keep the tracking smooth.</p>
+    <details>
+      <summary>How it works</summary>
+      <h4>Finding the face</h4>
+      <p>OpenCV looks for a face in every frame. How far the face sits from the center of the picture, left or right and up or down, is the error.</p>
+      <h4>Tuning the PID</h4>
+      <p>The loop turns that error into a correction. The proportional part sets how hard it chases the face, the integral part clears the last bit of offset, and the derivative part damps the overshoot. Tuning is the trade between them: too soft and it lags behind, too hard and it shakes.</p>
+      <h4>Electronics and mount</h4>
+      <p>An ESP32 carries the messages between the vision code and the hardware. The housing is a set of separate parts, so it can be fitted to different drones.</p>
+    </details>
+    <p class="tools">Python, C, OpenCV, PID control, ESP32, SolidWorks, Onshape</p>
+  </div>
+</article>
+
+<div class="pair told" id="research" data-stop="Research">
   <article class="job" id="radar">
     <figure class="pic disc"><img src="images/pad-radar.webp" width="800" height="800" loading="lazy" alt="A painting of a drone scanning a building, with three parts lit up"></figure>
     <div class="words">
       <h3>Radar-scanning drone</h3>
-      <p class="when">Research, in progress</p>
-      <p class="say">A drone that carries a radar scanner around the outside of a building on its own and locates the HVAC and electrical components.</p>
-      <p>I'm assisting in the drone's design.</p>
-      <p class="tools">Radar systems, autonomous flight, drone design</p>
+      <p class="when">Research, Fall 2026, in progress</p>
+      <p>A drone that carries a radar camera around a structure and scans what you can't see from outside. We're building it from scratch instead of buying a finished airframe.</p>
+      <p><strong>My part:</strong> I have the most drone experience on the team, so I help with the choices that depend on it: which parts to buy, how they connect, and how the flight software is set up.</p>
+      <dl class="spec"><div><dt>Flight software</dt><dd>ArduPilot</dd></div><div><dt>Status</dt><dd>Motors spin</dd></div></dl>
+      <details>
+        <summary>How it's built</summary>
+        <h4>Why ArduPilot</h4>
+        <p>The drone has to fly scan paths by itself. ArduPilot already has autonomous flight planning, so we can plan routes instead of writing an autopilot first.</p>
+        <h4>Flight electronics</h4>
+        <p>We chose the MicoAir743 v2 flight controller, built on an STM32H743. ArduPilot supports it directly, and it has two motion sensors, eight serial ports and eleven motor outputs, which leaves room for the radar.</p>
+        <h4>Wiring</h4>
+        <p>I helped work out the wiring diagram and soldered plug-in connectors onto the speed controller, so it can come out for tests and repairs.</p>
+        <h4>What's next</h4>
+        <p>Sensor calibration, radio and failsafe setup, then hover tests. The radar goes on after it flies well.</p>
+      </details>
+      <p class="tools">ArduPilot, STM32H743, ESC wiring, soldering, autonomous flight planning</p>
     </div>
   </article>
   <article class="job">
     <div class="words">
       <h3>SMART Lab</h3>
       <p class="when">Soft Medical and Adaptable Robotics Technology Lab, August to December 2025</p>
-      <p class="say">I simulated robots in NVIDIA Isaac Sim and RViz, and redesigned an all-terrain vehicle so it maneuvers better.</p>
-      <p>I also contributed to a drone interceptor that detects and neutralizes other aircraft.</p>
+      <p>I simulated robots in NVIDIA Isaac Sim and RViz, and redesigned an all-terrain vehicle so it maneuvers better. I also contributed to a drone interceptor that detects and neutralizes other aircraft.</p>
       <p class="tools">NVIDIA Isaac Sim, RViz, vehicle design</p>
     </div>
   </article>
 </div>
 
-<div class="school pale" id="school" data-stop="School projects">
-<h2>School projects</h2>
+<div class="school" id="school" data-stop="School projects">
+<div class="shore"><h2>School projects</h2><p>Three builds from my mechatronics classes.</p></div>
 <article class="job flip" id="coil">
   <figure class="pic cut" data-model="coilgun">
     <img src="images/still-coil.webp" width="1400" height="1120" loading="lazy" alt="The coil gun in CAD: a brass-colored barrel on a green body, with a dark handle">
@@ -256,10 +325,11 @@
     <p class="tools">MATLAB Simulink, Simscape, Arduino, Fusion 360, soldering</p>
   </div>
   <div class="shots">
+    <a style="--ar:3.168" href="images/coil-cad.jpg"><img src="images/small/coil-cad.jpg" width="640" height="202" loading="lazy" alt="The coil gun housing in Fusion"><span>The housing in Fusion</span></a>
     <a style="--ar:2.162" href="images/coil-simulink.png"><img src="images/small/coil-simulink.png" width="640" height="296" loading="lazy" alt="The Simulink block diagram of the coil gun"><span>The Simulink model, built from the equations of motion</span></a>
     <a style="--ar:1.41" href="images/coil-sim-velocity.jpg"><img src="images/small/coil-sim-velocity.jpg" width="640" height="454" loading="lazy" alt="Simulated projectile velocity over 20 milliseconds"><span>Simulated velocity of a 5 g slug at 30 V</span></a>
     <a style="--ar:2.038" href="images/coil-test-velocity.jpg"><img src="images/small/coil-test-velocity.jpg" width="640" height="314" loading="lazy" alt="Velocity read by the Arduino during a test shot"><span>Velocity the Arduino read during a test shot</span></a>
-    <a style="--ar:3.168" href="images/coil-cad.jpg"><img src="images/small/coil-cad.jpg" width="640" height="202" loading="lazy" alt="The coil gun housing in Fusion"><span>The housing in Fusion</span></a>
+    <video style="--ar:0.564" src="images/clip-coil-test.webm" poster="images/clip-coil-test.jpg" width="406" height="720" muted loop playsinline controls preload="none" aria-label="The coil on the bench, wired to a power supply"></video>
   </div>
 </article>
 <div class="pair">
@@ -276,8 +346,8 @@
     </div>
   </article>
   <article class="job" id="feeder">
-    <figure class="pic" data-model="feeder">
-      <img src="images/feeder-printed.jpg" srcset="images/small/feeder-printed.jpg 640w, images/feeder-printed.jpg 1050w" sizes="(min-width: 900px) 52vw, 94vw" width="1050" height="1400" loading="lazy" alt="The 3D-printed pet feeder parts">
+    <figure class="pic cut" data-model="feeder">
+      <img src="images/still-feeder.webp" width="1400" height="1050" loading="lazy" alt="The pet feeder in CAD: a clear hopper on a cream and green base">
       <div class="controls" hidden><label>Cut in half <input type="range" data-cut min="0" max="100" value="0"></label></div>
     </figure>
     <div class="words">
@@ -288,6 +358,7 @@
     </div>
     <div class="shots">
       <a style="--ar:0.75" href="images/feeder-cad.jpg"><img src="images/small/feeder-cad.jpg" width="640" height="853" loading="lazy" alt="The pet feeder's exploded view in CAD"><span>The exploded view in CAD</span></a>
+    <a style="--ar:0.75" href="images/feeder-printed.jpg"><img src="images/small/feeder-printed.jpg" width="640" height="853" loading="lazy" alt="The 3D-printed pet feeder parts"><span>The printed parts</span></a>
       <a style="--ar:1.333" href="images/feeder-electronics.jpg"><img src="images/small/feeder-electronics.jpg" width="640" height="480" loading="lazy" alt="The Arduino, motor driver and servo"><span>The Arduino, driver board and servo</span></a>
       <video style="--ar:0.564" src="images/clip-feeder-test.webm" poster="images/clip-feeder-test.jpg" width="406" height="720" muted loop playsinline controls preload="none" aria-label="A test of the printed feeder base"></video>
     </div>
@@ -297,7 +368,7 @@
 </section>
 
 <!-- ==================== Experience ==================== -->
-<section class="tab work ink" id="experience" aria-labelledby="experience-title">
+<section class="tab work" id="experience" aria-labelledby="experience-title">
   <div class="head">
     <h2 class="flex" id="experience-title">Experience</h2>
     <p><a class="btn quiet" href="#resume">See my resume</a></p>
@@ -347,6 +418,25 @@
         </ul>
       </div>
     </li>
+    <li id="ftc" data-stop="FTC robotics">
+      <p class="when">High school</p>
+      <div>
+        <h3>Vice president and head of business, Robo Lobos FTC</h3>
+        <p class="win">2023 UIL state champions in FIRST Tech Challenge, conference 5A.</p>
+        <ul>
+          <li>Got FTC team 14361 up and running, and kept it running, so the engineering leads could focus on the robot and always had the materials and funding they needed.</li>
+          <li>Wrote the sponsorship applications.</li>
+          <li>Recruited, initiated and trained new members, and kept the subteams talking to each other.</li>
+          <li>Headed the engineering portfolio, the document judges score the team on.</li>
+        </ul>
+        <div class="shots big">
+          <video style="--ar:0.564" src="images/clip-ftc-robot.webm" poster="images/clip-ftc-robot.jpg" width="406" height="720" muted loop playsinline controls preload="none" aria-label="Our FTC robot picking up and stacking cones"></video>
+          <a style="--ar:0.75" href="images/ftc-state.jpg"><img src="images/small/ftc-state.jpg" width="640" height="853" loading="lazy" alt="The state champion plaque, medals and our robot on its cart"><span>State champions, 2023</span></a>
+          <a style="--ar:1.333" href="images/ftc-lambo.jpg"><img src="images/small/ftc-lambo.jpg" width="853" height="640" loading="lazy" alt="Our robot parked in front of a purple Lamborghini"><span>Our robot and a Lamborghini</span></a>
+          <a style="--ar:0.75" href="images/ftc-robot.jpg"><img src="images/small/ftc-robot.jpg" width="640" height="853" loading="lazy" alt="The robot on a table by a window"><span>Team 14361's robot</span></a>
+        </div>
+      </div>
+    </li>
   </ol>
   <div class="facts" id="skills" data-stop="Education and skills">
     <div><h3>Education</h3><p>B.S. in Mechatronics Engineering Technology (Robotics and Automation), minor in Embedded Systems. Texas A&amp;M University, August 2023 to May 2027. GPA 3.5.</p></div>
@@ -366,31 +456,31 @@
         <p class="lead">I'm from Austin, Texas, and I study mechatronics at Texas A&amp;M. I like taking a machine from the first sketch through design, fabrication, programming and testing.</p>
         <p>The things I care about most are manipulation, prosthetics, autonomous machines, drones, and how people and machines work together. Right now I'm learning ROS2 and working with a UR3 arm.</p>
       </section>
-      <section class="stop" id="lab" data-stop="In the lab" style="--len:84">
+      <section class="stop" id="lab" data-stop="In the lab" style="--len:90">
         <h3>In the lab</h3>
         <div class="shots">
-        <a style="--ar:0.75;--x:2;--y:30;--w:30" href="images/about-soldering.jpg"><img src="images/small/about-soldering.jpg" width="640" height="853" loading="lazy" alt="Me soldering at a lab bench"><span>Soldering at the bench</span></a>
-        <a style="--ar:1.333;--x:36;--y:15;--w:36" href="images/about-ftc-state.jpg"><img src="images/small/about-ftc-state.jpg" width="640" height="480" loading="lazy" alt="A state championship plaque, medals and the FTC robot"><span>My high school FTC team's state championship</span></a>
+        <a style="--ar:0.75;--x:2;--y:30;--w:30" href="images/about-soldering.jpg"><img src="images/small/about-soldering.jpg" width="640" height="853" loading="lazy" alt="Me soldering at a lab bench"></a>
+        <a style="--ar:1.333;--x:36;--y:15;--w:36" href="images/about-ftc-state.jpg"><img src="images/small/about-ftc-state.jpg" width="640" height="480" loading="lazy" alt="A state championship plaque, medals and the FTC robot"><span>My high school FTC team won state</span></a>
         <a style="--ar:0.75;--x:36;--y:47;--w:27" href="images/about-ur3.jpg"><img src="images/small/about-ur3.jpg" width="640" height="853" loading="lazy" alt="A UR3 arm sorting colored blocks"><span>The UR3 I'm learning ROS2 on</span></a>
-        <video style="--ar:0.564;--x:66;--y:47;--w:17" src="images/clip-ftc-robot.webm" poster="images/clip-ftc-robot.jpg" width="406" height="720" muted loop playsinline controls preload="none" aria-label="Our FTC robot running on the field"></video>
+        <div class="film" style="--ar:0.564;--x:66;--y:47;--w:22"><video src="images/clip-ftc-robot.webm" poster="images/clip-ftc-robot.jpg" width="406" height="720" muted loop playsinline preload="none" aria-label="Our FTC robot picking up and stacking cones"></video><span>Our FTC robot</span></div>
         </div>
       </section>
       <section class="stop" id="kitchen" data-stop="Baking and cooking" style="--len:66">
         <h3>Baking and cooking</h3>
         <div class="shots">
-        <a style="--ar:0.75;--x:2;--y:33;--w:32" href="images/baking-tarts.jpg"><img src="images/small/baking-tarts.jpg" width="640" height="853" loading="lazy" alt="A tray of tarts topped with rose petals"><span>Tarts I made</span></a>
-        <a style="--ar:0.75;--x:37;--y:17;--w:22" href="images/food-dumplings.jpg"><img src="images/small/food-dumplings.jpg" width="640" height="853" loading="lazy" alt="A tray of dumplings"><span>Dumplings</span></a>
-        <a style="--ar:0.75;--x:37;--y:51;--w:27" href="images/food-sushi.jpg"><img src="images/small/food-sushi.jpg" width="640" height="853" loading="lazy" alt="Me at a sushi counter"><span>Sushi, at the counter</span></a>
+        <a style="--ar:0.75;--x:2;--y:33;--w:32" href="images/baking-tarts.jpg"><img src="images/small/baking-tarts.jpg" width="640" height="853" loading="lazy" alt="Rows of petite eclairs topped with rose petals"><span data-note="Petite eclairs: mango, passion fruit and coconut. From the bottom: a coconut lime sablé cookie, coconut crunch, mango jam, mango passion fruit mousse, more coconut crunch, and passion fruit mousse on top.">Petite eclairs: mango, passion fruit, coconut</span></a>
+        <a style="--ar:0.75;--x:37;--y:17;--w:22" href="images/food-dumplings.jpg"><img src="images/small/food-dumplings.jpg" width="640" height="853" loading="lazy" alt="A tray of dumplings"><span>Dumpling bake</span></a>
+        <a style="--ar:0.75;--x:37;--y:51;--w:27" href="images/food-sushi.jpg"><img src="images/small/food-sushi.jpg" width="640" height="853" loading="lazy" alt="Me behind a board of sushi"><span>Sushi I made in Japan</span></a>
         </div>
       </section>
-      <section class="stop" id="art" data-stop="Art, golf and archery" style="--len:92">
+      <section class="stop" id="art" data-stop="Art, golf and archery" style="--len:136">
         <h3>Art, golf and archery</h3>
         <div class="shots">
-        <a style="--ar:0.75;--x:2;--y:31;--w:33" href="images/art-monet-garden.jpg"><img src="images/small/art-monet-garden.jpg" width="640" height="853" loading="lazy" alt="A Monet garden painting in a gold frame"><span>Monet, in person</span></a>
-        <a style="--ar:0.75;--x:38;--y:14;--w:21" href="images/about-golf.jpg"><img src="images/small/about-golf.jpg" width="640" height="853" loading="lazy" alt="A golf ball near the hole"><span>Golf</span></a>
-        <a style="--ar:0.75;--x:38;--y:47;--w:27" href="images/art-monet-agapanthus.jpg"><img src="images/small/art-monet-agapanthus.jpg" width="640" height="853" loading="lazy" alt="A large Monet of flowers"><span>More Monet</span></a>
-        <a style="--ar:0.75;--x:68;--y:20;--w:24" href="images/about-archery.jpg"><img src="images/small/about-archery.jpg" width="640" height="853" loading="lazy" alt="Me at an archery range"><span>Archery</span></a>
-        <video style="--ar:0.564;--x:68;--y:57;--w:17" src="images/clip-golf-swing.webm" poster="images/clip-golf-swing.jpg" width="406" height="720" muted loop playsinline controls preload="none" aria-label="My golf swing"></video>
+        <a style="--ar:0.75;--x:2;--y:31;--w:33" href="images/art-monet-garden.jpg"><img src="images/small/art-monet-garden.jpg" width="640" height="853" loading="lazy" alt="A Monet garden painting in a gold frame"></a>
+        <a style="--ar:0.75;--x:38;--y:13;--w:23" href="images/about-golf.jpg"><img src="images/small/about-golf.jpg" width="640" height="853" loading="lazy" alt="A golf ball near the hole"><span>The closest I've gotten to a hole in one</span></a>
+        <a style="--ar:0.75;--x:38;--y:49;--w:28" href="images/art-monet-agapanthus.jpg"><img src="images/small/art-monet-agapanthus.jpg" width="640" height="853" loading="lazy" alt="A large Monet of flowers"></a>
+        <a style="--ar:0.75;--x:113;--y:36;--w:24" href="images/about-archery.jpg"><img src="images/small/about-archery.jpg" width="640" height="853" loading="lazy" alt="Me at an archery range"></a>
+        <video style="--ar:0.564;--x:69;--y:13;--w:41" src="images/clip-golf-swing.webm" poster="images/clip-golf-swing.jpg" width="406" height="720" muted loop playsinline controls preload="none" aria-label="My golf swing"></video>
         </div>
       </section>
       <section class="stop" id="travel" data-stop="Travel" style="--len:108">
@@ -401,15 +491,17 @@
         <a style="--ar:0.75;--x:39;--y:47;--w:29" href="images/travel-japan-pagoda.jpg"><img src="images/small/travel-japan-pagoda.jpg" width="640" height="853" loading="lazy" alt="A five-story pagoda in Japan"><span>Japan</span></a>
         <a style="--ar:0.749;--x:65;--y:16;--w:19" href="images/travel-korea.jpg"><img src="images/small/travel-korea.jpg" width="640" height="854" loading="lazy" alt="A Korean flag on a mountain summit"><span>Korea</span></a>
         <a style="--ar:0.75;--x:71;--y:46;--w:25" href="images/travel-golden-gate.jpg"><img src="images/small/travel-golden-gate.jpg" width="640" height="853" loading="lazy" alt="The Golden Gate Bridge from a boat"><span>San Francisco</span></a>
-        <a style="--ar:0.75;--x:87;--y:12;--w:20" href="images/travel-sunset.jpg"><img src="images/small/travel-sunset.jpg" width="640" height="853" loading="lazy" alt="A sunset over the sea"><span>A sunset by the sea</span></a>
+        <a style="--ar:0.75;--x:87;--y:18;--w:20" href="images/travel-sunset.jpg"><img src="images/small/travel-sunset.jpg" width="640" height="853" loading="lazy" alt="A sunset over the sea"><span>Aruba</span></a>
         </div>
       </section>
-      <section class="stop" id="nights" data-stop="Concerts and game days" style="--len:72">
+      <section class="stop" id="nights" data-stop="Concerts and game days" style="--len:112">
         <h3>Concerts and game days</h3>
         <div class="shots">
-        <a style="--ar:0.75;--x:2;--y:31;--w:33" href="images/concert-1.jpg"><img src="images/small/concert-1.jpg" width="640" height="853" loading="lazy" alt="A concert stage in gold light"><span>Concerts</span></a>
-        <a style="--ar:0.75;--x:38;--y:13;--w:23" href="images/concert-2.jpg"><img src="images/small/concert-2.jpg" width="640" height="853" loading="lazy" alt="A stage show lit in red and blue"><span>A stage show</span></a>
+        <a style="--ar:0.75;--x:2;--y:31;--w:33" href="images/concert-1.jpg"><img src="images/small/concert-1.jpg" width="640" height="853" loading="lazy" alt="A concert stage in gold light"><span>Tyler, the Creator</span></a>
+        <a style="--ar:0.75;--x:38;--y:13;--w:23" href="images/concert-2.jpg"><img src="images/small/concert-2.jpg" width="640" height="853" loading="lazy" alt="A stage show lit in red and blue"></a>
         <a style="--ar:0.75;--x:38;--y:48;--w:29" href="images/games-kyle-field.jpg"><img src="images/small/games-kyle-field.jpg" width="640" height="853" loading="lazy" alt="A packed football stadium"><span>Game day</span></a>
+        <div class="film" style="--ar:0.564;--x:70;--y:10;--w:29"><video src="images/clip-concert-helicopter.webm" poster="images/clip-concert-helicopter.jpg" width="406" height="720" muted loop playsinline preload="none" aria-label="A helicopter over the stage at an A$AP Rocky concert"></video><span>A$AP Rocky</span></div>
+        <div class="film" style="--ar:1.63;--x:70;--y:66;--w:40"><video src="images/clip-tame-impala.webm" poster="images/clip-tame-impala.jpg" width="750" height="460" muted loop playsinline preload="none" aria-label="Deadbeat spelled out in lights over the stage"></video><span>Tame Impala</span></div>
         </div>
       </section>
     </div>
@@ -417,7 +509,7 @@
 </section>
 
 <!-- ==================== Resume ==================== -->
-<section class="tab paper sage" id="resume" aria-labelledby="resume-title">
+<section class="tab paper" id="resume" aria-labelledby="resume-title">
   <div>
     <h2 class="flex" id="resume-title">Resume</h2>
     <p>One page. Open it full size, or download it.</p>
@@ -431,21 +523,36 @@
   <div class="say-hi">
     <h2 class="flex" id="contact-title">Grab my business card</h2>
     <p>Email is the fastest way to reach me.</p>
-    <p class="go"><a class="btn" href="shaurya-shukla.vcf" download>Save my contact</a><button class="btn quiet" type="button" id="copy" data-copy="shuklasc01@gmail.com">Copy my email</button></p>
+    <ul class="ways">
+      <li><a href="mailto:shuklasc01@gmail.com">shuklasc01@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/shukla-shaurya">LinkedIn</a></li>
+      <li><a href="https://github.com/ShauryaShukla">GitHub</a></li>
+    </ul>
+    <p class="go"><a class="btn" href="shaurya-shukla.vcf" download>Save my contact</a><button class="btn quiet" type="button" id="copy" data-copy="shuklasc01@gmail.com">Copy my email</button><button class="btn quiet" type="button" id="flip" aria-pressed="false" hidden>Flip the card</button></p>
     <p class="status" role="status"></p>
   </div>
   <div class="holder">
+    <!-- Drawn in millimeters: printed 3.5 x 2 inches, the ruler and the nut sizes are true -->
     <address class="card">
-      <img src="images/card-high-five.jpg" width="1690" height="512" loading="lazy" alt="A capacitor and a hex nut with little wire arms and legs, giving each other a high five">
-      <div class="on-card">
-        <p class="name">Shaurya Shukla</p>
-        <p class="role">Mechatronics engineering, Texas A&amp;M</p>
-        <ul>
-          <li><a href="mailto:shuklasc01@gmail.com">shuklasc01@gmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/shukla-shaurya">LinkedIn</a></li>
-          <li><a href="https://github.com/ShauryaShukla">GitHub</a></li>
-        </ul>
-      </div>
+      <svg class="face front" viewBox="0 0 88.900 50.800" role="img" aria-label="Front of my business card: Shaurya Shukla spelled out in raised gold circuit traces">
+        <defs><linearGradient id="au" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="88.900" y2="50.800"><stop offset="0" stop-color="#f7dca0"/><stop offset=".3" stop-color="#c9963f"/><stop offset=".5" stop-color="#ffe9b8"/><stop offset=".72" stop-color="#b98235"/><stop offset="1" stop-color="#f2cf86"/></linearGradient>
+        <g id="gold"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke-width=".42" opacity=".8" d="M19.1 11.5L19.1 9.1L16.9 6.9L16.9 0M24.74 11.5L24.74 8.3L26.94 6.1L26.94 0M39.3 11.5L39.3 7.5L37.1 5.3L37.1 0M44.94 11.5L44.94 9.1L42.74 6.9L42.74 0M59.5 11.5L59.5 8.3L61.7 6.1L61.7 0M65.14 11.5L65.14 7.5L67.34 5.3L67.34 0M29.2 20.9L29.2 22.2L27.8 23.6L27.8 25.3L29.2 26.5M49.4 20.9L49.4 26.5M24.74 20.9L24.74 26.5M62.32 20.9L62.32 23L65.9 26.5L65.9 26.5M0 17.8L3.6 17.8L6 20.2L6 24.2M0 15.6L4.4 15.6L6 14M0 31L3 31L5.6 33.6L5.6 38.6L9 42L9 44.6M75.24 20.9L75.24 21.6L79.2 25.6L88.9 25.6M88.9 13L83.6 13L81.8 11.2L81.8 8M88.9 15.2L82.8 15.2L79.6 12L79.6 6M0 7L4 7L6.4 4.6M19.1 35.9L19.1 39.7L16.2 42.6L16.2 44.6M24.74 35.9L24.74 38.4L19.3 43.6L19.3 44.6M32.02 35.9L32.02 40.1L28.6 43.52L28.6 44.6M39.3 35.9L39.3 38.8L34.8 43.3L34.8 44.6M44.94 35.9L44.94 40.5L41 43.6L41 44.6M49.4 35.9L49.4 39.2L47.2 41.4L47.2 44.6M59.5 35.9L59.5 40.9L53.4 43.6L53.4 44.6M65.14 35.9L65.14 39.6L59.6 43.6L59.6 44.6"/><path stroke-width="1.5" d="M14.64 12.91L13.23 11.5L10.41 11.5L9 12.91L9 14.79L10.41 16.2L13.23 16.2L14.64 17.61L14.64 19.49L13.23 20.9L10.41 20.9L9 19.49M19.1 11.5L19.1 20.9M24.74 11.5L24.74 20.9M19.1 16.2L24.74 16.2M29.2 20.9L29.2 13.38L31.08 11.5L32.96 11.5L34.84 13.38L34.84 20.9M29.2 17.14L34.84 17.14M39.3 11.5L39.3 19.02L41.18 20.9L43.06 20.9L44.94 19.02L44.94 11.5M49.4 20.9L49.4 11.5L53.63 11.5L55.04 12.91L55.04 14.79L53.63 16.2L49.4 16.2M52.22 16.2L55.04 19.02L55.04 20.9M59.5 11.5L59.5 13.38L62.32 16.2L65.14 13.38L65.14 11.5M62.32 16.2L62.32 20.9M69.6 20.9L69.6 13.38L71.48 11.5L73.36 11.5L75.24 13.38L75.24 20.9M69.6 17.14L75.24 17.14M14.64 27.91L13.23 26.5L10.41 26.5L9 27.91L9 29.79L10.41 31.2L13.23 31.2L14.64 32.61L14.64 34.49L13.23 35.9L10.41 35.9L9 34.49M19.1 26.5L19.1 35.9M24.74 26.5L24.74 35.9M19.1 31.2L24.74 31.2M29.2 26.5L29.2 34.02L31.08 35.9L32.96 35.9L34.84 34.02L34.84 26.5M39.3 26.5L39.3 35.9M44.94 26.5L44.94 27.44L41.18 31.2L39.3 31.2M41.18 31.2L44.94 34.96L44.94 35.9M49.4 26.5L49.4 35.9L55.04 35.9M59.5 35.9L59.5 28.38L61.38 26.5L63.26 26.5L65.14 28.38L65.14 35.9M59.5 32.14L65.14 32.14"/><g stroke-width=".5" transform="translate(2 0)"><path d="M67.6 29.6h4.600v7.400h-4.600zM67.600 31h4.600M69 31v6M72.200 32.600l2.300-1.400.9-2M67.600 33l-1.500 1.300.8 1.700M68.900 37v3.200l-1 .6M71 37v3.200l1 .6M83.16 34.25L80.3 35.9L77.44 34.25L77.44 30.95L80.3 29.3L83.16 30.95ZM82.100 32.600a1.800 1.800 0 1 1-3.600 0 1.800 1.800 0 0 1 3.600 0M77.400 31.800l-1.600-.6-.4-2M83.200 33l1.500 1.300-.8 1.700M79 35.600v4.600l-1 .6M81.600 35.600v4.600l1 .6"/></g><g stroke-width=".5"><circle cx="6" cy="24.9" r=".75"/><circle cx="6.3" cy="13.4" r=".75"/><circle cx="81.8" cy="7.3" r=".75"/><circle cx="79.6" cy="5.3" r=".75"/><circle cx="6.9" cy="4.1" r=".75"/></g></g><g stroke="none"><rect x="9" y="44.6" width="2" height="5" rx=".5"/><rect x="12.1" y="44.6" width="2" height="5" rx=".5"/><rect x="15.2" y="44.6" width="2" height="5" rx=".5"/><rect x="18.3" y="44.6" width="2" height="5" rx=".5"/><rect x="21.4" y="44.6" width="2" height="5" rx=".5"/><rect x="24.5" y="44.6" width="2" height="5" rx=".5"/><rect x="27.6" y="44.6" width="2" height="5" rx=".5"/><rect x="30.7" y="44.6" width="2" height="5" rx=".5"/><rect x="33.8" y="44.6" width="2" height="5" rx=".5"/><rect x="36.9" y="44.6" width="2" height="5" rx=".5"/><rect x="40" y="44.6" width="2" height="5" rx=".5"/><rect x="43.1" y="44.6" width="2" height="5" rx=".5"/><rect x="46.2" y="44.6" width="2" height="5" rx=".5"/><rect x="49.3" y="44.6" width="2" height="5" rx=".5"/><rect x="52.4" y="44.6" width="2" height="5" rx=".5"/><rect x="55.5" y="44.6" width="2" height="5" rx=".5"/><rect x="58.6" y="44.6" width="2" height="5" rx=".5"/></g></g></defs>
+        <rect width="88.900" height="50.800" fill="#0c120f"/>
+        <use href="#gold" x=".28" y=".42" stroke="#000" fill="#000" opacity=".75"/><use href="#gold" x="-.1" y="-.14" stroke="#fff3cf" fill="#fff3cf"/><use href="#gold" stroke="url(#au)" fill="url(#au)"/>
+      </svg>
+      <svg class="face back" viewBox="0 0 88.900 50.800" role="group" aria-label="Back of my business card">
+        <rect width="88.900" height="50.800" fill="#ece5d0"/>
+        <text x="5" y="10.600" class="nm">Shaurya Shukla</text>
+        <text x="5" y="14.600">Mechatronics engineering, Texas A&amp;M 2027</text>
+        <text x="5" y="18.200" class="q">Robots, mechanical design, embedded systems</text>
+        <a href="mailto:shuklasc01@gmail.com"><text x="5" y="25.200" class="lk">shuklasc01@gmail.com</text></a>
+        <a href="https://www.linkedin.com/in/shukla-shaurya"><text x="5" y="29.600" class="lk">in/shukla-shaurya</text></a>
+        <a href="https://github.com/ShauryaShukla"><text x="5" y="34" class="lk">github.com/ShauryaShukla</text></a>
+        <g transform="translate(64.700 5) scale(.66)"><path fill="#14231b" d="M0 0h7v1h-7zM8 0h6v1h-6zM16 0h1v1h-1zM18 0h3v1h-3zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h4v1h-4zM15 2h2v1h-2zM18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM13 3h2v1h-2zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h3v1h-3zM19 4h2v1h-2zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h2v1h-2zM11 7h2v1h-2zM16 7h3v1h-3zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h2v1h-2zM17 8h3v1h-3zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h2v1h-2zM1 9h2v1h-2zM9 9h2v1h-2zM12 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM19 9h2v1h-2zM22 9h3v1h-3zM28 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM10 10h5v1h-5zM17 10h2v1h-2zM20 10h1v1h-1zM26 10h2v1h-2zM1 11h1v1h-1zM3 11h2v1h-2zM7 11h1v1h-1zM9 11h3v1h-3zM13 11h2v1h-2zM16 11h1v1h-1zM19 11h2v1h-2zM23 11h1v1h-1zM28 11h1v1h-1zM4 12h4v1h-4zM12 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM23 12h1v1h-1zM25 12h2v1h-2zM8 13h4v1h-4zM14 13h3v1h-3zM19 13h1v1h-1zM21 13h2v1h-2zM26 13h3v1h-3zM0 14h1v1h-1zM2 14h1v1h-1zM4 14h3v1h-3zM10 14h1v1h-1zM12 14h1v1h-1zM19 14h2v1h-2zM23 14h1v1h-1zM26 14h3v1h-3zM2 15h2v1h-2zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM14 15h1v1h-1zM18 15h2v1h-2zM24 15h1v1h-1zM27 15h1v1h-1zM0 16h3v1h-3zM5 16h3v1h-3zM9 16h2v1h-2zM13 16h2v1h-2zM16 16h1v1h-1zM18 16h4v1h-4zM23 16h3v1h-3zM27 16h1v1h-1zM1 17h1v1h-1zM4 17h2v1h-2zM7 17h1v1h-1zM10 17h2v1h-2zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM0 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h3v1h-3zM13 18h4v1h-4zM20 18h2v1h-2zM24 18h1v1h-1zM26 18h1v1h-1zM3 19h2v1h-2zM7 19h1v1h-1zM11 19h1v1h-1zM15 19h4v1h-4zM21 19h1v1h-1zM23 19h2v1h-2zM26 19h1v1h-1zM1 20h1v1h-1zM5 20h2v1h-2zM8 20h3v1h-3zM12 20h2v1h-2zM15 20h12v1h-12zM8 21h1v1h-1zM11 21h3v1h-3zM18 21h3v1h-3zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h2v1h-2zM11 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM15 23h1v1h-1zM20 23h1v1h-1zM24 23h2v1h-2zM27 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM9 24h1v1h-1zM14 24h1v1h-1zM17 24h2v1h-2zM20 24h5v1h-5zM26 24h3v1h-3zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h9v1h-9zM20 25h2v1h-2zM23 25h3v1h-3zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM17 26h5v1h-5zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM12 27h2v1h-2zM15 27h1v1h-1zM18 27h1v1h-1zM20 27h2v1h-2zM23 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h2v1h-2zM12 28h1v1h-1zM14 28h2v1h-2zM18 28h6v1h-6zM25 28h1v1h-1zM27 28h1v1h-1z"/></g>
+        <g fill="none" stroke="#14231b" stroke-width=".3"><path d="M4.45 50.800v-3.4M5.45 50.800v-1.6M6.45 50.800v-1.6M7.45 50.800v-1.6M8.45 50.800v-1.6M9.45 50.800v-2.5M10.45 50.800v-1.6M11.45 50.800v-1.6M12.45 50.800v-1.6M13.45 50.800v-1.6M14.45 50.800v-3.4M15.45 50.800v-1.6M16.45 50.800v-1.6M17.45 50.800v-1.6M18.45 50.800v-1.6M19.45 50.800v-2.5M20.45 50.800v-1.6M21.45 50.800v-1.6M22.45 50.800v-1.6M23.45 50.800v-1.6M24.45 50.800v-3.4M25.45 50.800v-1.6M26.45 50.800v-1.6M27.45 50.800v-1.6M28.45 50.800v-1.6M29.45 50.800v-2.5M30.45 50.800v-1.6M31.45 50.800v-1.6M32.45 50.800v-1.6M33.45 50.800v-1.6M34.45 50.800v-3.4M35.45 50.800v-1.6M36.45 50.800v-1.6M37.45 50.800v-1.6M38.45 50.800v-1.6M39.45 50.800v-2.5M40.45 50.800v-1.6M41.45 50.800v-1.6M42.45 50.800v-1.6M43.45 50.800v-1.6M44.45 50.800v-3.4M45.45 50.800v-1.6M46.45 50.800v-1.6M47.45 50.800v-1.6M48.45 50.800v-1.6M49.45 50.800v-2.5M50.45 50.800v-1.6M51.45 50.800v-1.6M52.45 50.800v-1.6M53.45 50.800v-1.6M54.45 50.800v-3.4M55.45 50.800v-1.6M56.45 50.800v-1.6M57.45 50.800v-1.6M58.45 50.800v-1.6M59.45 50.800v-2.5M60.45 50.800v-1.6M61.45 50.800v-1.6M62.45 50.800v-1.6M63.45 50.800v-1.6M64.45 50.800v-3.4M65.45 50.800v-1.6M66.45 50.800v-1.6M67.45 50.800v-1.6M68.45 50.800v-1.6M69.45 50.800v-2.5M70.45 50.800v-1.6M71.45 50.800v-1.6M72.45 50.800v-1.6M73.45 50.800v-1.6M74.45 50.800v-3.4M75.45 50.800v-1.6M76.45 50.800v-1.6M77.45 50.800v-1.6M78.45 50.800v-1.6M79.45 50.800v-2.5M80.45 50.800v-1.6M81.45 50.800v-1.6M82.45 50.800v-1.6M83.45 50.800v-1.6M84.45 50.800v-3.4"/><g stroke-width=".45" stroke="#8a5f1f"><path d="M53 37.19L50.25 38.78L47.5 37.19L47.5 34.01L50.25 32.42L53 34.01Z"/><path d="M62.1 37.62L58.6 39.64L55.1 37.62L55.1 33.58L58.6 31.56L62.1 33.58Z"/><path d="M72.2 37.91L68.2 40.22L64.2 37.91L64.2 33.29L68.2 30.98L72.2 33.29Z"/><path d="M84.3 38.49L79.3 41.37L74.3 38.49L74.3 32.71L79.3 29.83L84.3 32.71Z"/></g></g>
+        <g class="num"><text x="4.45" y="46.400" text-anchor="middle">0</text><text x="14.45" y="46.400" text-anchor="middle">10</text><text x="24.45" y="46.400" text-anchor="middle">20</text><text x="34.45" y="46.400" text-anchor="middle">30</text><text x="44.45" y="46.400" text-anchor="middle">40</text><text x="54.45" y="46.400" text-anchor="middle">50</text><text x="64.45" y="46.400" text-anchor="middle">60</text><text x="74.45" y="46.400" text-anchor="middle">70</text><text x="84.45" y="46.400" text-anchor="middle">80</text><text x="50.25" y="36.500" text-anchor="middle" class="n">M3</text><text x="58.6" y="36.500" text-anchor="middle" class="n">M4</text><text x="68.2" y="36.500" text-anchor="middle" class="n">M5</text><text x="79.3" y="36.500" text-anchor="middle" class="n">M6</text><text x="5.600" y="46.400">mm</text></g>
+      </svg>
+      <i class="shine" aria-hidden="true"></i>
     </address>
   </div>
 </section>

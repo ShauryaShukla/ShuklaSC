@@ -144,13 +144,13 @@ $$(".flex").forEach((h) => {
   h.setAttribute("aria-label", text);
   if (h.tagName === "H1" || h.tagName === "H2") h.innerHTML = text.split(" ").map((w) => `<span class="w" aria-hidden="true">${[...w].map((c) => `<span class="l">${c}</span>`).join("")}</span>`).join(" ");
   if (!mouse || still) return;
-  const L = $$(".l", h), W = L.map(() => 100);
+  const L = $$(".l", h), W = L.map(() => 75);
   let x = -1e4, y = 0, on = false, going = false, mid = [];
   const step = () => {
     let busy = false;
     const b = h.getBoundingClientRect(), reach = parseFloat(getComputedStyle(h).fontSize) * 1.5;
     L.forEach((l, i) => {
-      const d = on ? Math.hypot(mid[i][0] - (x - b.left), (mid[i][1] - (y - b.top)) * 1.3) / reach : 9, want = 100 + 46 * Math.exp(-d * d);
+      const d = on ? Math.hypot(mid[i][0] - (x - b.left), (mid[i][1] - (y - b.top)) * 1.3) / reach : 9, want = 75 + 25 * Math.exp(-d * d);
       const v = W[i] + (want - W[i]) * 0.16;
       if (Math.abs(v - W[i]) > 0.05) { W[i] = v; l.style.fontStretch = v.toFixed(1) + "%"; busy = true; }
     });
@@ -224,7 +224,6 @@ function pond() {
     const [px, py] = getComputedStyle(img).objectPosition.split(" ").map((n) => parseFloat(n) / 100);
     const ox = (1 - kx) * px, oy = (1 - ky) * py;
     gl.uniform2f(U.box, w, h); gl.uniform2f(U.k, kx, ky); gl.uniform2f(U.o, ox, oy);
-    place((x, y) => [((x - ox) / kx) * w, ((y - oy) / ky) * h], iw * s);
   }
   // A soft round touch: dx, dy drag the paint, lift raises or lowers the water
   function touch(px, py, dx, dy, lift, size) {
@@ -282,26 +281,8 @@ function pond() {
   const refit = () => { if (img.complete && img.naturalWidth && img.clientWidth) { fit(); run(); } };
   const at = (e) => { const b = hero.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
 
-  // The gears and nuts open tabs: their places in each painting, in hundredths
-  const lilies = [["projects", "See my projects", [86.5, 88.5, 9.3], [74, 83, 20]], ["contact", "Grab my business card", [60, 88.5, 7], [20, 81, 15]], ["about", "About me", [54.8, 69.5, 5], [18, 63, 10]], ["resume", "Resume", [90, 70, 4], [84, 66, 8.5]], ["experience", "Experience", [38.5, 83, 4.8], null]].map(([id, label, wide, tall]) => {
-    const b = Object.assign(document.createElement("button"), { type: "button", className: "lily", tabIndex: -1 });   // the same links sit in the bar and the text
-    b.setAttribute("aria-hidden", "true");
-    b.innerHTML = `<span>${label}</span>`;
-    b.addEventListener("click", () => setTimeout(() => $(`.top a[href="#${id}"]`).click(), 260));
-    b.addEventListener("pointerenter", (e) => { const [x, y] = at(e); touch(x, y, 0, 0, 0.9, 40); run(); });
-    if (mouse) hero.append(b);
-    return { b, wide, tall };
-  });
-  function place(map, full) {
-    const tallPic = img.naturalHeight > img.naturalWidth;
-    lilies.forEach(({ b, wide, tall }) => {
-      const s = tallPic ? tall : wide;
-      b.hidden = !s;
-      if (!s) return;
-      const [x, y] = map(s[0] / 100, s[1] / 100), d = (s[2] / 100) * full * 2;
-      Object.assign(b.style, { left: x + "px", top: y + "px", width: d + "px", height: d * 0.5 + "px" });
-    });
-  }
+  // The links on the lily pads rock the water when you reach them
+  $$(".lily").forEach((a) => a.addEventListener("pointerenter", (e) => { const [x, y] = at(e); touch(x, y, 0, 0, 0.9, 40); run(); }));
 
   img.decode().then(() => {
     $(".pond").after(cv);
@@ -322,45 +303,86 @@ go(location.hash, { animate: false });
 document.fonts?.ready.then(() => { measureWall(); follow(); });
 if (!still) pond();
 
-// ---------- Picture viewer ----------
+// ---------- Picture viewer: the photo grows out of its place on the page, and goes back into it ----------
 {
   const dlg = document.createElement("dialog");
   dlg.id = "viewer";
   dlg.setAttribute("aria-label", "Picture");
-  dlg.innerHTML = `<div class="frame"><img alt=""></div><div class="bar"><p></p><span class="count"></span>
+  dlg.innerHTML = `<div class="photo"></div><div class="bar"><p></p><span class="count"></span>
     <button type="button" class="prev">Previous</button><button type="button" class="next">Next</button><button type="button" class="close">Close</button></div>`;
   document.body.append(dlg);
-  let set = [], at = 0, sx = 0;
-  const show = (i) => {
+  const box = $(".photo", dlg), curve = "cubic-bezier(.2, .8, .2, 1)", ms = still ? 1 : 420;
+  let set = [], at = 0, sx = 0, closing = false;
+  const thumb = () => $("img", set[at]);
+  // Where the photo rests: as large as fits above the bar
+  function rest() {
+    const t = thumb(), ar = t.naturalWidth / t.naturalHeight || t.width / t.height, pad = innerWidth < 640 ? 12 : 40;
+    const W = innerWidth - pad * 2, H = innerHeight - $(".bar", dlg).offsetHeight - pad - 8, w = Math.min(W, H * ar, 1500);
+    Object.assign(box.style, { width: w + "px", height: w / ar + "px", left: (innerWidth - w) / 2 + "px", top: pad + (H - w / ar) / 2 + "px" });
+  }
+  // The way from the thumbnail to that place
+  function from() {
+    const a = thumb().getBoundingClientRect(), b = box.getBoundingClientRect();
+    return `translate(${a.x + a.width / 2 - b.x - b.width / 2}px, ${a.y + a.height / 2 - b.y - b.height / 2}px) scale(${a.width / b.width})`;
+  }
+  function show(i, dir = 0) {
     at = (i + set.length) % set.length;
-    const a = set[at], big = $("img", dlg);
-    big.src = a.getAttribute("href");
-    big.alt = $("img", a).alt;
-    $("p", dlg).textContent = $("span", a).textContent;
+    const a = set[at], t = thumb(), cap = $("span", a), old = [...box.children];
+    $("p", dlg).textContent = cap ? cap.dataset.note || cap.textContent : "";
     $(".count", dlg).textContent = set.length > 1 ? `${at + 1} of ${set.length}` : "";
     $(".prev", dlg).hidden = $(".next", dlg).hidden = set.length < 2;
-  };
+    const was = box.getBoundingClientRect();
+    rest();
+    // The small picture is already here, so it shows at once. The large one fades in over it.
+    const small = Object.assign(new Image(), { src: t.currentSrc || t.src, alt: t.alt }), big = Object.assign(new Image(), { src: a.getAttribute("href"), alt: "" });
+    box.append(small);
+    big.decode().then(() => { if (small.parentNode) { small.after(big); big.animate({ opacity: [0, 1] }, 180); } }).catch(() => {});
+    if (dir) {
+      const now = box.getBoundingClientRect();
+      box.animate([{ transform: `translate(${was.x + was.width / 2 - now.x - now.width / 2}px, ${was.y + was.height / 2 - now.y - now.height / 2}px) scale(${was.width / now.width}, ${was.height / now.height})` }, { transform: "none" }], { duration: ms * 0.8, easing: curve });
+      small.animate([{ opacity: 0, transform: `translateX(${dir * 5}%)` }, { opacity: 1, transform: "none" }], { duration: ms * 0.8, easing: curve }).finished.then(() => old.forEach((o) => o.remove())).catch(() => {});
+    } else old.forEach((o) => o.remove());
+    for (const k of [at + 1, at - 1]) new Image().src = set[(k + set.length) % set.length].getAttribute("href");   // ready for the next press
+  }
+  function close() {
+    if (closing || !dlg.open) return;
+    closing = true;
+    dlg.classList.remove("up");
+    thumb().scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+    const t = thumb().getBoundingClientRect(), off = t.bottom < 0 || t.top > innerHeight || t.right < 0 || t.left > innerWidth;
+    box.animate(off ? [{ opacity: 1 }, { opacity: 0, transform: "scale(.94)" }] : [{ transform: "none" }, { transform: from() }], { duration: ms * 0.85, easing: curve, fill: "forwards" }).finished.then((an) => {
+      set[at].style.visibility = "";
+      dlg.close();
+      an.cancel();
+      box.replaceChildren();
+      closing = false;
+    });
+  }
   document.addEventListener("click", (e) => {
     const a = e.target.closest(".shots a");
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     set = $$("a", a.closest(".shots"));
-    show(set.indexOf(a));
     dlg.showModal();
+    show(set.indexOf(a));
+    box.animate([{ transform: from() }, { transform: "none" }], { duration: ms, easing: curve });
+    requestAnimationFrame(() => dlg.classList.add("up"));
   });
-  $(".prev", dlg).onclick = () => show(at - 1);
-  $(".next", dlg).onclick = () => show(at + 1);
-  $(".close", dlg).onclick = () => dlg.close();
-  dlg.addEventListener("click", (e) => { if (e.target.className === "frame") dlg.close(); });
+  $(".prev", dlg).onclick = () => show(at - 1, -1);
+  $(".next", dlg).onclick = () => show(at + 1, 1);
+  $(".close", dlg).onclick = close;
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
   dlg.addEventListener("keydown", (e) => {
     const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (d && set.length > 1) { show(at + d); e.preventDefault(); }
+    if (d && set.length > 1) { show(at + d, d); e.preventDefault(); }
   });
   dlg.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
   dlg.addEventListener("touchend", (e) => {
     const d = e.changedTouches[0].clientX - sx;
-    if (Math.abs(d) > 50 && set.length > 1) show(at + (d < 0 ? 1 : -1));
+    if (Math.abs(d) > 50 && set.length > 1) show(at + (d < 0 ? 1 : -1), d < 0 ? 1 : -1);
   });
+  addEventListener("resize", () => { if (dlg.open && !closing) rest(); });
 }
 
 // ---------- 3D, only when asked ----------
@@ -431,25 +453,27 @@ if (!still) $$("video").forEach((v) => new IntersectionObserver((e) => {
     try { await navigator.clipboard.writeText(mail); say.textContent = "Email copied."; }
     catch { say.textContent = mail; }
   });
+  const flip = $("#flip"), back = $(".back", card);
+  const turn = (over) => { card.classList.toggle("over", over); flip.setAttribute("aria-pressed", over); back.toggleAttribute("inert", !over); };
+  flip.hidden = false;
+  turn(false);
+  flip.addEventListener("click", () => turn(!card.classList.contains("over")));
+  card.addEventListener("click", (e) => { if (!e.target.closest("a")) turn(!card.classList.contains("over")); });
   if (!still) {
     // It slides out of the pond once, when you get here
     holder.classList.add("wait");
     const io = new IntersectionObserver((e) => {
       if (!e.at(-1).isIntersecting) return;
       io.disconnect();
-      holder.classList.add("deal");
-      holder.classList.remove("wait");
-      setTimeout(() => holder.classList.remove("deal"), 1000);
+      requestAnimationFrame(() => holder.classList.remove("wait"));
     }, { threshold: 0.25 });
     io.observe(holder);
   }
   if (mouse && !still) {
     holder.addEventListener("pointermove", (e) => {
-      const b = holder.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
-      card.style.setProperty("--ry", x * 13 + "deg");
-      card.style.setProperty("--rx", -y * 10 + "deg");
-      card.style.setProperty("--rz", "0deg");
+      const b = holder.getBoundingClientRect(), x = clamp((e.clientX - b.left) / b.width, 0, 1), y = clamp((e.clientY - b.top) / b.height, 0, 1);
+      for (const [k, v] of [["--ry", (x - 0.5) * 16 + "deg"], ["--rx", (0.5 - y) * 12 + "deg"], ["--rz", "0deg"], ["--gx", x * 100 + "%"], ["--gy", y * 100 + "%"]]) card.style.setProperty(k, v);
     });
-    holder.addEventListener("pointerleave", () => ["--rx", "--ry", "--rz"].forEach((n) => card.style.removeProperty(n)));
+    holder.addEventListener("pointerleave", () => ["--rx", "--ry", "--rz", "--gx", "--gy"].forEach((n) => card.style.removeProperty(n)));
   }
 }
