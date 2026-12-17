@@ -32,6 +32,7 @@ function spot(el, tab) {
   if (stop && about.classList.contains("walk")) return about.offsetTop - topGap() + stop.offsetLeft;
   return el.getBoundingClientRect().top + scrollY - topGap();
 }
+let sweep = null;
 function go(hash, { y, animate = true } = {}) {
   const { el, tab } = tabOf(hash), change = tab !== here;
   const land = () => {
@@ -42,9 +43,25 @@ function go(hash, { y, animate = true } = {}) {
     follow();
   };
   const focus = () => { if (!change || !animate) return; const h = $("h1, h2", tab); h.tabIndex = -1; h.focus({ preventScroll: true }); };
-  if (change && animate && !still && document.startViewTransition && location.protocol !== "file:") document.startViewTransition(land).updateCallbackDone.then(focus);
+  if (change && animate && !still && document.startViewTransition && location.protocol !== "file:") {
+    sweep?.skipTransition();   // a quick second click doesn't wait for the paint
+    sweep = document.startViewTransition(land);
+    sweep.ready.catch(() => {});
+    sweep.updateCallbackDone.then(focus);
+    const mine = sweep;
+    sweep.finished.finally(() => { if (sweep === mine) sweep = null; });
+  }
   else { land(); focus(); }
 }
+// While the paint sweeps across, the browser gives every click to the page itself.
+// Finish the sweep at once and pass the click to what is under the pointer.
+document.addEventListener("click", async (e) => {
+  if (!sweep || e.target !== document.documentElement) return;
+  const s = sweep;
+  s.skipTransition();
+  await s.finished.catch(() => {});
+  document.elementFromPoint(e.clientX, e.clientY)?.closest("a, button, summary")?.click();
+});
 history.scrollRestoration = "manual";
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]');
