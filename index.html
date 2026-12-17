@@ -1,42 +1,506 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home | Shaurya Shukla</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shaurya Shukla: mechatronics engineering student at Texas A&amp;M</title>
+<meta name="description" content="Walk around Shaurya Shukla's office: robotics projects on the computer, a putting green, a drone on the workbench and an easel you can paint on.">
+<meta name="theme-color" content="#2b3026">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="office/office.css">
+<script>document.documentElement.classList.add("loading");setTimeout(()=>document.documentElement.classList.remove("loading"),8000)</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
 </head>
-<body>
+<body class="plain">
 
-  <!-- Navigation tabs: same on every page. Move class="active" to this page's tab. -->
-  <header class="site-header">
-    <div class="inner">
-      <a href="index.html" class="site-name">Shaurya Shukla</a>
-      <ul class="tabs">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="about.html">About Me</a></li>
-      </ul>
+<!-- The 3D office is drawn in here -->
+<div id="stage"></div>
+
+<!-- ==========================================================
+     THE COMPUTER SCREEN
+     Everything the computer shows is written here. Edit the words
+     and save. On a device without 3D this shows as a normal page.
+
+     To add a project: copy one <article class="project"> block,
+     change its id, and add a matching line to the list above it.
+     To add a photo: save it in the images folder under the name in
+     the img tag. With no photo there, the project shows text only.
+     ========================================================== -->
+<main id="computer">
+  <header class="pc-bar">
+    <h1>Shaurya Shukla</h1>
+    <p class="pc-clock" aria-hidden="true"></p>
+    <div class="pc-tabs" role="tablist" aria-label="Screens">
+      <button role="tab" id="tab-projects" aria-controls="pane-projects" aria-selected="true">Projects</button>
+      <button role="tab" id="tab-experience" aria-controls="pane-experience" aria-selected="false" tabindex="-1">Experience</button>
+      <button role="tab" id="tab-about" aria-controls="pane-about" aria-selected="false" tabindex="-1">About me</button>
     </div>
   </header>
 
-  <main>
-    <h1>Hi, I'm Shaurya.</h1>
-    <p class="lead">
-      Placeholder intro. Replace this with a sentence or two about who you are
-      and what you work on.
-    </p>
-    <a href="projects.html" class="button">See my projects</a>
+  <section class="pc-pane" id="pane-projects" role="tabpanel" aria-labelledby="tab-projects">
+    <header class="intro plain-only">
+      <p class="eyebrow">Mechatronics engineering, Texas A&amp;M, class of 2027</p>
+      <h2>I design, build and program robots, from the first sketch to the last line of firmware.</h2>
+      <p>Robotic hands, drones, a drink-fetching robot and a coil gun. Each one below has my CAD, what I did, and what we found. Drag any 3D model to turn it.</p>
+    </header>
+    <nav class="pc-index" aria-label="Projects">
+      <a href="#hand"><canvas data-thumb="hand" width="192" height="144" aria-hidden="true"></canvas><span>Robotic hand</span></a>
+      <a href="#drink"><canvas data-thumb="drink" width="192" height="144" aria-hidden="true"></canvas><span>Drink machine</span></a>
+      <a href="#radar"><canvas data-thumb="radar" width="192" height="144" aria-hidden="true"></canvas><span>Radar drone</span></a>
+      <a href="#bevbot"><canvas data-thumb="bevbot" width="192" height="144" aria-hidden="true"></canvas><span>BevBot</span></a>
+      <a href="#coil"><canvas data-thumb="coil" width="192" height="144" aria-hidden="true"></canvas><span>Coil gun</span></a>
+      <a href="#robomaster"><canvas data-thumb="robomaster" width="192" height="144" aria-hidden="true"></canvas><span>RoboMaster drone</span></a>
+      <a href="#usv"><canvas data-thumb="usv" width="192" height="144" aria-hidden="true"></canvas><span>USV clamp</span></a>
+      <a href="#face"><canvas data-thumb="face" width="192" height="144" aria-hidden="true"></canvas><span>Face-tracking camera</span></a>
+      <a href="#simon"><canvas data-thumb="simon" width="192" height="144" aria-hidden="true"></canvas><span>Simon Says</span></a>
+      <a href="#feeder"><canvas data-thumb="feeder" width="192" height="144" aria-hidden="true"></canvas><span>Pet feeder</span></a>
+    </nav>
+    <div class="pc-scroll" tabindex="0" aria-label="Project details">
+      <article class="project" id="hand">
+        <div class="words">
+          <h2>Semi-tendon-driven robotic hand</h2>
+          <p class="when">NSF HAND ERC Dexterous Design Challenge, April 2026</p>
+          <p>An 11-degree-of-freedom hand for the HAND ERC challenge at Texas A&amp;M: each finger and the thumb curl, each one splays, and the wrist bends. I became the sole designer and builder after the team shrank, and it won <strong>Judges' Choice out of 20 teams</strong> in the challenge's first year.</p>
+          <h3>Built like a real hand</h3>
+          <p>The finger spacing and angles come from measurements of real hands. Each finger leans inward the way it rests, the palm follows a 15° arc along the knuckles, and the thumb sits where it can meet all four fingers for a pinch or a full grip.</p>
+          <h3>How it moves</h3>
+          <p>The servos live in the forearm and pull tendons through Bowden tubes to curl the fingers. Splay is direct drive: a servo at the base of each finger turns it through a custom connector, with no slack to take up. The wrist runs on a bigger MG996R.</p>
+          <h3>Electronics</h3>
+          <p>An Arduino Nano sends commands over I²C to a PCA9685 driver, which runs all 11 servos (ten MG90S and the MG996R) from a 6 V pack of four AA cells.</p>
+          <p><strong>My part:</strong> the CAD for the finger, palm, wrist and forearm, plus the electronics and the wiring. The palm reached version 56 in Fusion, the forearm brackets 54 and the finger 51.</p>
+          <div class="shots">
+            <a href="images/hand-holding.jpg"><img src="images/hand-holding.jpg" alt="Shaurya holding the finished robotic hand" loading="lazy"><span>The finished hand at the challenge, April 2026</span></a>
+            <a href="images/hand-bench.jpg"><img src="images/hand-bench.jpg" alt="The hand on the bench, wired up" loading="lazy"><span>On the bench mid-build, with every tendon and servo lead wired</span></a>
+            <a href="images/hand-showcase.jpg"><img src="images/hand-showcase.jpg" alt="The hand at the showcase" loading="lazy"><span>At the showcase table</span></a>
+            <a href="images/hand-lab.jpg"><img src="images/hand-lab.jpg" alt="Working on the hand in the lab" loading="lazy"><span>Tuning it in the lab</span></a>
+            <a href="images/hand-forearm.png"><img src="images/hand-forearm.png" alt="The full hand assembly in Fusion, with the servo bays in the forearm" loading="lazy"><span>The whole arm: five finger servos in the forearm, the wrist servo behind the palm</span></a>
+            <a href="images/hand-palm.png"><img src="images/hand-palm.png" alt="The palm with a test finger and the thumb" loading="lazy"><span>The palm with a test finger and the thumb, each on its own splay servo</span></a>
+            <a href="images/hand-finger-test.png"><img src="images/hand-finger-test.png" alt="The finger test rig on the forearm" loading="lazy"><span>The connection test: one finger and the thumb on the forearm frame</span></a>
+            <a href="images/hand-top.png"><img src="images/hand-top.png" alt="The hand from above" loading="lazy"><span>From above: the palm's arc and the forearm's servo bays</span></a>
+          </div>
+          <p class="tools">Fusion 360, SolidWorks, Arduino, C++, PCA9685, 3D printing, servo and tendon actuation</p>
+        </div>
+        <figure class="show">
+          <img src="images/robotic-hand.jpg" alt="The tendon-driven robotic hand" onerror="this.remove()">
+          <canvas id="hand-view" aria-label="The robotic hand in 3D. Drag to turn it."></canvas>
+          <div class="poses" role="group" aria-label="Pose the hand">
+            <button type="button" data-pose="open" aria-pressed="true">Open</button>
+            <button type="button" data-pose="fist" aria-pressed="false">Fist</button>
+            <button type="button" data-pose="point" aria-pressed="false">Point</button>
+            <button type="button" data-pose="two" aria-pressed="false">Two</button>
+            <button type="button" data-pose="pinch" aria-pressed="false">Pinch</button>
+            <button type="button" data-apart aria-pressed="false">Take apart</button>
+          </div>
+          <figcaption>My Fusion model. Drag to turn it.</figcaption>
+        </figure>
+      </article>
+      <article class="project" id="drink">
+        <div class="words">
+          <h2>Modular PLC drink machine</h2>
+          <p class="when">Senior capstone for Kurtain Robotics, in progress</p>
+          <p>A mini-fridge-sized machine for a Houston company that makes sodas and mocktails, on a $5,000 to $10,000 budget. I'm the project manager. The chassis is modular, and its casing lifts off to show the internals.</p>
+          <p class="tools">PLC programming, SolidWorks, Fusion 360, sheet metal</p>
+        </div>
+        <figure class="show model">
+          <img src="images/drink-machine.jpg" alt="The PLC drink machine" onerror="this.remove()">
+          <canvas class="model-view" data-model="drink" aria-label="The drink machine in 3D. Drag to turn it."></canvas>
+          <div class="versions" role="group" aria-label="Which version">
+            <button type="button" data-version="drink" aria-pressed="true">First frame</button>
+            <button type="button" data-version="drinkBranch" aria-pressed="false">Branch</button>
+            <button type="button" data-version="drinkBase" aria-pressed="false">Base</button>
+          </div>
+          <div class="poses"><button type="button" data-apart aria-pressed="false">Take apart</button></div>
+          <figcaption>Our team's Fusion model. Drag to turn it.</figcaption>
+        </figure>
+      </article>
+      <article class="project" id="radar">
+        <div class="words">
+          <h2>Radar-scanning drone</h2>
+          <p class="when">Research, in progress</p>
+          <p>A drone that carries a radar scanner around the outside of a building on its own and locates the HVAC and electrical components.</p>
+          <p class="tools">Drones, autonomy, radar</p>
+        </div>
+        <figure class="show">
+          <img src="images/radar-drone.jpg" alt="The radar-scanning drone" onerror="this.remove()">
+          <canvas data-demo="radar" aria-hidden="true"></canvas>
+          <figcaption></figcaption>
+        </figure>
+      </article>
+      <article class="project" id="bevbot">
+        <div class="words">
+          <h2>BevBot, a drink-fetching robot</h2>
+          <p class="when">MXET 300 Mechatronics I, April 2026, team of five</p>
+          <p>Say "Bart, Coke" and BevBot drives to the fridge, picks out the right can, lifts it up to you, and later takes the empty to the trash when you say "Bart, trash". We built it for people who can't easily get up for a drink.</p>
+          <h3>Mapping and localization</h3>
+          <p>First the robot drives the room once and builds a map with its LiDAR. After that, Monte Carlo Localization matches every new scan against the map, so it always knows where it is and can drive to the fridge, to you, or to the trash on its own. Anything the LiDAR sees that isn't on the map counts as an obstacle: the robot stops and waits for it to clear.</p>
+          <h3>Seeing and reaching</h3>
+          <p>The camera finds each can with HSV color masks, tuned in bright and dim light. A cascading lift raises the claw to table height. The claw is driven by a high-torque servo through a gear, with rubber bands for grip.</p>
+          <p><strong>My part:</strong> I designed the pulley for the cascading lift and coded its motor driver.</p>
+          <p><strong>Results:</strong> 84% success across every test category. A servo driver and a battery pack burned out the day before and the day of the demo. We replaced them, and it ran.</p>
+          <div class="shots">
+            <a href="images/bevbot-map.png"><img src="images/bevbot-map.png" alt="The LiDAR map of the room" loading="lazy"><span>The LiDAR map the robot drives by</span></a>
+            <a href="images/bevbot-claw.jpg"><img src="images/bevbot-claw.jpg" alt="The 3D-printed claw on the lift" loading="lazy"><span>The claw on the cascading lift</span></a>
+          </div>
+          <p class="tools">LiDAR, Monte Carlo Localization, OpenCV (HSV), voice recognition, SCUTTLE robot, Python</p>
+        </div>
+        <figure class="show photo">
+          <img src="images/bevbot-claw.jpg" alt="BevBot's claw and lift">
+          <figcaption>The claw, gear-driven by a high-torque servo.</figcaption>
+        </figure>
+      </article>
+      <article class="project" id="coil">
+        <div class="words">
+          <h2>Electromagnetic coil gun</h2>
+          <p class="when">MXET 375 Applied Dynamic Systems, Fall 2025, team of three</p>
+          <p>A single-stage coil gun, modeled two ways before we built it: a Simulink model written from the equations of motion, and a Simscape model put together from physical parts. Then we built the real one and compared all three.</p>
+          <h3>The Simulink model</h3>
+          <p>The coil current follows <i>V = L(x)·di/dt + iR</i>. The pull on the slug is <i>F = ½·i²·dL/dx</i>, and the slug moves by <i>m·ẍ = F − bv</i>. Three integrators turn those into current, velocity and position. A step fires the coil, and a switch cuts the voltage once the slug is 2.5 cm in, so the field doesn't drag it back past the middle.</p>
+          <h3>The build</h3>
+          <p>We wound 24-gauge magnet wire on a 16.5 mm PVC tube (about 7 Ω) and ran it from a 30 V, 10 A supply. An Arduino reads an HC-SR04 ultrasonic sensor for position and speed, and everything sits in a housing I modeled in Fusion.</p>
+          <p><strong>My part:</strong> I designed the final assembly, soldered and finished the build, ran the tests and compared the measured data with the simulation.</p>
+          <p><strong>What we found:</strong> the model predicted a peak of about 4 A and about 1 m/s, and the test landed in the same range. The MOSFET switch failed under the current spikes, so we fired the coil by hand. Uneven windings and friction in the barrel explain the gap that was left.</p>
+          <div class="shots">
+            <a href="images/coil-simulink.png"><img src="images/coil-simulink.png" alt="The Simulink block diagram of the coil gun" loading="lazy"><span>The Simulink model, built from the equations of motion</span></a>
+            <a href="images/coil-sim-velocity.jpg"><img src="images/coil-sim-velocity.jpg" alt="Simulated projectile velocity over 20 milliseconds" loading="lazy"><span>Simulated velocity of a 5 g slug at 30 V</span></a>
+            <a href="images/coil-test-velocity.jpg"><img src="images/coil-test-velocity.jpg" alt="Velocity read by the Arduino during a test shot" loading="lazy"><span>Velocity the Arduino read during a test shot</span></a>
+            <a href="images/coil-cad.jpg"><img src="images/coil-cad.jpg" alt="The coil gun housing in Fusion" loading="lazy"><span>The housing in Fusion</span></a>
+          </div>
+          <p class="tools">MATLAB Simulink, Simscape, Arduino, Fusion 360, soldering</p>
+        </div>
+        <figure class="show model">
+          <img src="images/coil-gun.jpg" alt="The electromagnetic coil gun" onerror="this.remove()">
+          <canvas class="model-view" data-model="coilgun" aria-label="The coil gun in 3D. Drag to turn it."></canvas>
+          <div class="poses"><button type="button" data-apart aria-pressed="false">Take apart</button></div>
+          <figcaption>My Fusion model. Drag to turn it.</figcaption>
+        </figure>
+      </article>
+      <article class="project" id="robomaster">
+        <div class="words">
+          <h2>RoboMaster competition drone</h2>
+          <p class="when">Frame design lead, TAMU RoboMasters, August 2024 to April 2025</p>
+          <p>The aerial robot for the RoboMaster University Championship: a drone that carries a turret and fights the other teams' robots. I led the frame design in Fusion 360 and Onshape.</p>
+          <p><strong>What I did:</strong> cut the frame's weight by 20% while keeping all its thrust and room for the electronics. The team was set to compete in China before federal funding cuts.</p>
+          <div class="shots">
+            <a href="images/robomaster-drone.jpg"><img src="images/robomaster-drone.jpg" alt="The RoboMaster drone frame built, with its prop guards" loading="lazy"><span>The frame built, with its four prop guards</span></a>
+          </div>
+          <p class="tools">Fusion 360, Onshape, carbon fiber, frame and load design</p>
+        </div>
+        <figure class="show model">
+          <canvas class="model-view" data-model="drone" data-lazy aria-label="The RoboMaster drone frame in 3D. Drag to turn it."></canvas>
+          <figcaption>My frame assembly. Drag to turn it.</figcaption>
+        </figure>
+      </article>
+      <article class="project" id="usv">
+        <div class="words">
+          <h2>USV thruster clamp</h2>
+          <p class="when">Propulsion design, ABS SMART Robotics USV Race, Galveston, February to May 2024</p>
+          <p>Our team's uncrewed surface vessel, a 3D-printed hull painted like a shark. I designed its propulsion on a $100 budget, including this clamp: a ring that grips the hull and holds both thrusters underneath it.</p>
+          <p><strong>Results:</strong> I led the driving team to first of 8 teams, by 10 seconds. We passed all four gates and won the Art &amp; Aesthetics Design Award.</p>
+          <div class="shots">
+            <a href="images/usv-holding.jpg"><img src="images/usv-holding.jpg" alt="Shaurya holding the shark-painted USV at the race" loading="lazy"><span>Race day in Galveston</span></a>
+            <a href="images/usv-galveston.jpg"><img src="images/usv-galveston.jpg" alt="The USV on display at Texas A&M Galveston" loading="lazy"><span>The finished boat at Texas A&amp;M Galveston</span></a>
+            <a href="images/usv-pool-test.jpg"><img src="images/usv-pool-test.jpg" alt="The USV before a pool test" loading="lazy"><span>Before a pool test</span></a>
+            <a href="images/usv-team.jpg"><img src="images/usv-team.jpg" alt="The USV team on the shore" loading="lazy"><span>The team, first of eight</span></a>
+            <a href="images/usv-cad.jpg"><img src="images/usv-cad.jpg" alt="The thruster clamp in CAD" loading="lazy"><span>The clamp and thruster pods in CAD</span></a>
+          </div>
+          <p class="tools">CAD, 3D printing, propulsion design</p>
+        </div>
+        <figure class="show model">
+          <canvas class="model-view" data-model="clamp" aria-label="The USV motor clamp in 3D. Drag to turn it."></canvas>
+          <figcaption>My clamp. Drag to turn it.</figcaption>
+        </figure>
+      </article>
+      <article class="project" id="face">
+        <div class="words">
+          <h2>Face-tracking drone camera</h2>
+          <p class="when">August 2024 to February 2025</p>
+          <p>I led a team of two. The camera finds faces with OpenCV, talks over an ESP32, and bolts together from modular parts.</p>
+          <p class="tools">Python, C, OpenCV, ESP32, SolidWorks, Onshape</p>
+        </div>
+        <figure class="show">
+          <img src="images/face-tracking-drone.jpg" alt="The face-tracking drone camera" onerror="this.remove()">
+          <canvas data-demo="face" aria-hidden="true"></canvas>
+          <figcaption></figcaption>
+        </figure>
+      </article>
+      <article class="project" id="simon">
+        <div class="words">
+          <h2>Simon Says on an STM32</h2>
+          <p class="when">Fall 2025</p>
+          <p>A memory game in ARM THUMB assembly and C. It generates and checks the sequences, and drives an LCD over a 4-bit bus to show the level and score.</p>
+          <div class="shots">
+            <a href="images/simon-board.jpg"><img src="images/simon-board.jpg" alt="The Simon Says game running on the STM32 with its LCD" loading="lazy"><span>Running, with the level and score on the LCD</span></a>
+            <a href="images/simon-breadboard.jpg"><img src="images/simon-breadboard.jpg" alt="Wiring the Simon Says buttons and LEDs" loading="lazy"><span>Wiring the buttons and LEDs</span></a>
+          </div>
+          <p class="tools">STM32, ARM assembly, C</p>
+        </div>
+        <figure class="show">
+          <img src="images/simon-says.jpg" alt="The Simon Says game on an STM32" onerror="this.remove()">
+          <canvas data-demo="simon" aria-hidden="true"></canvas>
+          <figcaption></figcaption>
+        </figure>
+      </article>
+      <article class="project" id="feeder">
+        <div class="words">
+          <h2>Automated pet feeder</h2>
+          <p class="when">Fall 2025</p>
+          <p>A timed, motor-driven food dispenser with full engineering drawings and schematics.</p>
+          <div class="shots">
+            <a href="images/feeder-printed.jpg"><img src="images/feeder-printed.jpg" alt="The 3D-printed pet feeder parts" loading="lazy"><span>The printed parts</span></a>
+            <a href="images/feeder-cad.jpg"><img src="images/feeder-cad.jpg" alt="The pet feeder's exploded view in CAD" loading="lazy"><span>The exploded view in CAD</span></a>
+            <a href="images/feeder-electronics.jpg"><img src="images/feeder-electronics.jpg" alt="The pet feeder's Arduino, motor driver and servo" loading="lazy"><span>The Arduino, driver board and servo</span></a>
+          </div>
+          <video class="clip" src="images/clip-feeder-test.webm" poster="images/clip-feeder-test.jpg" muted loop playsinline controls preload="none" aria-label="A test of the printed feeder base"></video>
+          <p class="tools">Motors, engineering drawings, schematics</p>
+        </div>
+        <figure class="show model">
+          <img src="images/pet-feeder.jpg" alt="The automated pet feeder" onerror="this.remove()">
+          <canvas class="model-view" data-model="feeder" aria-label="The pet feeder in 3D. Drag to turn it, and slide to cut it in half."></canvas>
+          <div class="poses"><label class="cut">Cut in half <input type="range" data-cut min="0" max="100" value="0"></label></div>
+          <figcaption>My Fusion model. Drag to turn it.</figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
 
-    <h2>What I'm up to</h2>
-    <p>
-      Placeholder text. Add what you're studying, building, or looking for right now.
-    </p>
-  </main>
+  <section class="pc-pane" id="pane-experience" role="tabpanel" aria-labelledby="tab-experience">
+    <div class="pc-scroll" tabindex="0" aria-label="Experience">
+      <article class="project">
+        <h2>Process intern, Micron Technology</h2>
+        <p class="when">Wet process engineering, Manassas, Virginia, May to August 2026</p>
+        <ul>
+          <li>Developed more than 100 wafer process recipes across four wet-process tools, adapting recipes from Taiwan to the Manassas fab.</li>
+          <li>Built an AI-assisted tool that standardized more than 50 Fab 6 equipment procedures.</li>
+          <li>Analyzed wafer cross-sections and deviations for the 140-series: etch depth, uniformity and failure modes.</li>
+        </ul>
+        <div class="shots">
+          <a href="images/micron-cleanroom.jpg"><img src="images/micron-cleanroom.jpg" alt="Shaurya in a cleanroom suit at Micron Manassas" loading="lazy"><span>Suited up for the fab</span></a>
+          <a href="images/micron-wafer.jpg"><img src="images/micron-wafer.jpg" alt="Shaurya holding a wafer" loading="lazy"><span>Holding a wafer</span></a>
+        </div>
 
-  <footer>
-    &copy; 2026 Shaurya Shukla
-  </footer>
+      </article>
+      <article class="project">
+        <h2>SMART Lab, Texas A&amp;M</h2>
+        <p class="when">Soft Medical and Adaptable Robotics Technology, August to December 2025</p>
+        <ul>
+          <li>Simulated robots in NVIDIA Isaac Sim and RViz to develop and test autonomous algorithms.</li>
+          <li>Redesigned an all-terrain vehicle platform to maneuver better.</li>
+          <li>Contributed to a drone interceptor for aerial detection and neutralization.</li>
+        </ul>
+      </article>
+      <article class="project">
+        <h2>Frame design lead, TAMU Robomasters</h2>
+        <p class="when">Aerial drone, August 2024 to April 2025</p>
+        <ul>
+          <li>Designed a competition drone with a turret in Fusion 360 and Onshape.</li>
+          <li>Cut the frame's weight by 20% and kept its thrust and electronics.</li>
+          <li>The team was set to compete at the Robomasters University Championship in China before federal cuts.</li>
+        </ul>
+      </article>
+      <article class="project">
+        <h2>Propulsion design, ABS SMART Robotics USV Race</h2>
+        <p class="when">Galveston, Texas, February to May 2024</p>
+        <ul>
+          <li>Designed the motor mount and propulsion system on a $100 budget.</li>
+          <li>Led the driving team to first of 8 teams, by 10 seconds.</li>
+          <li>Passed 4 of 4 gates and won the Art &amp; Aesthetics Design Award.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
 
+  <section class="pc-pane" id="pane-about" role="tabpanel" aria-labelledby="tab-about">
+    <div class="pc-scroll" tabindex="0" aria-label="About me">
+      <article class="project">
+        <h2>I build robots, and I love mechs</h2>
+        <p>I'm from Austin, Texas, and I study mechatronics at Texas A&amp;M. I like taking a machine from the first sketch through design, fabrication, programming and testing. Right now I'm learning ROS2 and working with a UR3 arm.</p>
+        <p>The things I care about most are manipulation, prosthetics, autonomous machines, drones, and how people and machines work together. Away from the desk I bake and cook, fly drones, paint and play golf.</p>
+      </article>
+      <article class="project wide">
+        <h2>In the lab</h2>
+        <p>Soldering at the bench, running the UR3, and the state championship my high school FTC team won.</p>
+        <div class="shots">
+          <a href="images/about-soldering.jpg"><img src="images/about-soldering.jpg" alt="Shaurya soldering at a lab bench" loading="lazy"><span>Soldering at the bench</span></a>
+          <a href="images/about-ur3.jpg"><img src="images/about-ur3.jpg" alt="A UR3 arm sorting colored blocks" loading="lazy"><span>The UR3 I'm learning ROS2 on</span></a>
+          <a href="images/about-ftc-state.jpg"><img src="images/about-ftc-state.jpg" alt="A state championship plaque, medals and the FTC robot" loading="lazy"><span>My high school FTC team's state championship</span></a>
+        </div>
+        <video class="clip" src="images/clip-ftc-robot.webm" poster="images/clip-ftc-robot.jpg" muted loop playsinline controls preload="none" aria-label="Our FTC robot running on the field"></video>
+      </article>
+      <article class="project">
+        <h2>Baking and cooking</h2>
+        <div class="shots">
+          <a href="images/baking-tarts.jpg"><img src="images/baking-tarts.jpg" alt="A tray of tarts topped with rose petals" loading="lazy"><span>Tarts I made</span></a>
+          <a href="images/food-dumplings.jpg"><img src="images/food-dumplings.jpg" alt="A tray of dumplings" loading="lazy"><span>Dumplings</span></a>
+          <a href="images/food-sushi.jpg"><img src="images/food-sushi.jpg" alt="Shaurya at a sushi counter" loading="lazy"><span>Sushi, at the counter</span></a>
+        </div>
+      </article>
+      <article class="project wide">
+        <h2>Travel</h2>
+        <div class="shots">
+          <a href="images/travel-prague.jpg"><img src="images/travel-prague.jpg" alt="Shaurya in front of Prague Castle" loading="lazy"><span>Prague</span></a>
+          <a href="images/travel-new-york.jpg"><img src="images/travel-new-york.jpg" alt="Shaurya by the East River in New York" loading="lazy"><span>New York</span></a>
+          <a href="images/travel-japan-pagoda.jpg"><img src="images/travel-japan-pagoda.jpg" alt="A five-story pagoda in Japan" loading="lazy"><span>Japan</span></a>
+          <a href="images/travel-korea.jpg"><img src="images/travel-korea.jpg" alt="A Korean flag on a mountain summit" loading="lazy"><span>Korea</span></a>
+          <a href="images/travel-golden-gate.jpg"><img src="images/travel-golden-gate.jpg" alt="The Golden Gate Bridge from a boat" loading="lazy"><span>San Francisco</span></a>
+          <a href="images/travel-sunset.jpg"><img src="images/travel-sunset.jpg" alt="A sunset over the sea" loading="lazy"><span>A sunset by the sea</span></a>
+        </div>
+      </article>
+      <article class="project">
+        <h2>Concerts and game days</h2>
+        <div class="shots">
+          <a href="images/concert-1.jpg"><img src="images/concert-1.jpg" alt="A concert stage in gold light" loading="lazy"><span>Concerts</span></a>
+          <a href="images/concert-2.jpg"><img src="images/concert-2.jpg" alt="A stage show lit in red and blue" loading="lazy"><span>A stage show</span></a>
+          <a href="images/games-kyle-field.jpg"><img src="images/games-kyle-field.jpg" alt="A packed football stadium" loading="lazy"><span>Game day</span></a>
+        </div>
+      </article>
+      <article class="project">
+        <h2>Art, golf and archery</h2>
+        <div class="shots">
+          <a href="images/art-monet-garden.jpg"><img src="images/art-monet-garden.jpg" alt="A Monet garden painting in a gold frame" loading="lazy"><span>Monet, in person</span></a>
+          <a href="images/art-monet-agapanthus.jpg"><img src="images/art-monet-agapanthus.jpg" alt="A large Monet of flowers" loading="lazy"><span>More Monet</span></a>
+          <a href="images/about-golf.jpg"><img src="images/about-golf.jpg" alt="A golf ball near the hole" loading="lazy"><span>Golf</span></a>
+          <a href="images/about-archery.jpg"><img src="images/about-archery.jpg" alt="Shaurya at an archery range" loading="lazy"><span>Archery</span></a>
+        </div>
+        <video class="clip" src="images/clip-golf-swing.webm" poster="images/clip-golf-swing.jpg" muted loop playsinline controls preload="none" aria-label="My golf swing"></video>
+      </article>
+      <article class="project">
+        <h2>Education</h2>
+        <p class="when">Texas A&amp;M University, August 2023 to May 2027</p>
+        <p>B.S. in Mechatronics Engineering Technology (Robotics and Automation), with a minor in Embedded Systems. GPA 3.5.</p>
+        <p class="tools">Control systems, digital and analog electronics, embedded systems, mobile robotic systems, applied dynamics, microcontroller architecture, electronic instrumentation, mechanics of materials</p>
+      </article>
+      <article class="project">
+        <h2>Skills</h2>
+        <p><strong>Software:</strong> Python, C, C++, Assembly, SolidWorks, Fusion 360, Onshape, Quartus, MATLAB Simulink and Simscape, CubeMX, OrCAD X, Multisim, Git</p>
+        <p><strong>Platforms:</strong> ROS2, UR3, STM32 (ARM Cortex-M4), MSP430, ESP32, Arduino, Raspberry Pi, PLC</p>
+      </article>
+      <article class="project plain-only">
+        <h2>Contact</h2>
+        <p><a href="mailto:shuklasc01@gmail.com">shuklasc01@gmail.com</a>, <a href="https://www.linkedin.com/in/shukla-shaurya">LinkedIn</a>, <a href="https://github.com/ShauryaShukla">GitHub</a></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- ========== Controls drawn over the office ========== -->
+<div id="hud">
+  <p id="who"><strong>Shaurya Shukla</strong><span>Mechatronics engineering student, Texas A&amp;M</span></p>
+  <button id="plain-toggle" type="button">Read without 3D</button>
+  <button id="time-toggle" type="button" aria-label="Change to night">Night</button>
+  <button id="back" type="button" hidden>Step back</button>
+
+  <nav id="places" aria-label="Places in the office">
+    <button id="places-toggle" type="button" aria-expanded="false" aria-controls="places-list">Go to</button>
+    <div id="places-list">
+      <button type="button" data-go="computer">Computer</button>
+      <button type="button" data-go="card">Contact card</button>
+      <button type="button" data-go="golf">Putting green</button>
+      <button type="button" data-go="drone">Workbench</button>
+      <button type="button" data-go="easel">Easel</button>
+      <button type="button" data-go="cake">Cake</button>
+      <button type="button" data-go="wok">Wok</button>
+      <button type="button" data-go="shelf">Shelf</button>
+      <button type="button" data-go="claw">Claw machine</button>
+      <button type="button" data-go="chess">Chess</button>
+    </div>
+  </nav>
+
+  <button id="prompt" type="button" hidden></button>
+  <p id="hint" role="status"></p>
+
+  <div id="deskbar" class="toolbar" hidden>
+    <button type="button" data-go="screen">Use the computer</button>
+    <button type="button" data-go="card">Take a card</button>
+  </div>
+
+  <div id="golfbar" class="toolbar" hidden>
+    <span id="golf-hole"></span><span id="golf-score"></span>
+    <button type="button" id="golf-next">Next hole</button>
+  </div>
+
+  <div id="dronebar" class="toolbar" hidden>
+    <span id="drone-status"></span>
+    <button type="button" id="drone-out">Fly the course outside</button>
+    <button type="button" id="drone-in" hidden>Back inside</button>
+  </div>
+
+  <div id="cakebar" class="toolbar" hidden>
+    <div id="cake-tools" class="pick" role="group" aria-label="Decorating tools"></div>
+    <div id="cake-colors" class="swatches" role="group" aria-label="Icing colors"></div>
+    <button type="button" id="cake-ice">Ice the cake</button>
+    <label>Layers <select id="cake-tiers"><option>1</option><option selected>2</option><option>3</option></select></label>
+    <button type="button" id="cake-blow">Blow out candles</button>
+    <button type="button" id="cake-undo">Undo</button>
+    <button type="button" id="cake-clear">Start over</button>
+    <button type="button" class="swap" data-go="wok">Cook instead</button>
+  </div>
+
+  <div id="wokbar" class="toolbar" hidden>
+    <button type="button" id="wok-cut">Cut</button>
+    <div id="wok-foods"></div>
+    <label id="wok-heat-label">Heat <input id="wok-heat" type="range" min="0" max="100" value="70"></label>
+    <button type="button" id="wok-toss">Toss</button>
+    <button type="button" id="wok-plate">Plate it</button>
+    <button type="button" id="wok-again">Cook again</button>
+    <button type="button" class="swap" data-go="cake">Decorate instead</button>
+  </div>
+
+  <div id="clawbar" class="toolbar" hidden>
+    <span id="claw-status"></span>
+    <button type="button" id="claw-drop">Drop the claw</button>
+  </div>
+
+  <div id="chessbar" class="toolbar" hidden>
+    <span id="chess-status"></span>
+    <button type="button" id="chess-new">New game</button>
+  </div>
+
+  <div id="paintbar" class="toolbar" hidden>
+    <div id="brushes" class="pick" role="group" aria-label="Brushes">
+      <button type="button" data-brush="round" aria-pressed="true">Round</button>
+      <button type="button" data-brush="bristle" aria-pressed="false">Bristle</button>
+      <button type="button" data-brush="soft" aria-pressed="false">Soft</button>
+    </div>
+    <label>Size <input id="brush" type="range" min="3" max="80" value="16"></label>
+    <button type="button" id="paint-undo">Undo</button>
+    <button type="button" id="paint-reset">Start over</button>
+    <button type="button" id="paint-save">Save picture</button>
+    <button type="button" id="palette-toggle" aria-expanded="false" aria-controls="palette">Colors</button>
+  </div>
+  <div id="palette" hidden></div>
+
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <div id="lift" hidden>
+    <button type="button" data-lift="1" aria-label="Fly up">Up</button>
+    <button type="button" data-lift="-1" aria-label="Fly down">Down</button>
+  </div>
+</div>
+
+<!-- The contact card you take from the holder -->
+<div id="card" role="dialog" aria-label="Contact card" hidden>
+  <div class="card-face">
+    <p class="card-name">Shaurya Shukla</p>
+    <p>Mechatronics engineering, Texas A&amp;M<br>Robotics and automation</p>
+    <ul>
+      <li><a href="mailto:shuklasc01@gmail.com">shuklasc01@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/shukla-shaurya" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/ShauryaShukla" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- A note that appears beside the cake and the shelf -->
+<div id="note" role="status" hidden></div>
+
+<script type="module" src="office/viewer.js"></script>
+<script type="module" src="office/main.js"></script>
 </body>
 </html>
