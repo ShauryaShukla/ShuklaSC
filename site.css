@@ -7,7 +7,8 @@
   --sun: #ffd08a; --sun-lit: #ffe2b4; --neon: #7dfabf;
 
   --font: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-  --show: "Tektur", "Instrument Sans", "Arial Narrow", sans-serif;   /* headings: cut corners, like a hex nut, and it can stretch */
+  --show: "Barlow Semi Condensed", "Arial Narrow", sans-serif;   /* headings: technical, like signs on a test track */
+  --brand: "Tektur", "Barlow Semi Condensed", sans-serif;   /* the name and the lily pads: cut corners, like a hex nut */
   --t-small: clamp(.9375rem, .85rem + .12vw, 1.0625rem); --t-body: clamp(1.0625rem, .92rem + .2vw, 1.25rem); --t-lead: clamp(1.1875rem, 1rem + .75vw, 1.5rem);
   --t-h3: clamp(1.75rem, 1.2rem + 1.9vw, 3rem); --t-h2: clamp(2.75rem, 1.5rem + 5vw, 6.5rem);
   --t-h1: clamp(3.5rem, min(10.5vw, 19svh), 13rem);
@@ -40,8 +41,8 @@ html { scrollbar-color: var(--g-500) var(--g-950); }
 body { font: 400 var(--t-body)/1.55 var(--font); color: var(--g-50); overflow-wrap: break-word; }
 img, video, canvas { display: block; max-width: 100%; }
 img, video { height: auto; }
-h1, h2, h3, .name, .pads b { font-family: var(--show); font-stretch: 86%; font-weight: 600; letter-spacing: -.015em; line-height: 1.02; text-wrap: balance; }
-h1, h2 { font-stretch: 75%; font-weight: 700; letter-spacing: -.02em; line-height: .9; }
+h1, h2, h3, .name, .pads b { font-family: var(--show); font-weight: 700; letter-spacing: -.01em; line-height: 1.02; text-wrap: balance; }
+h1, h2 { font-weight: 800; letter-spacing: -.015em; line-height: .9; }
 h4 { font-weight: 700; }
 /* Letters that stretch as the cursor passes (site.js splits the heading up) */
 .flex .w { display: inline-block; white-space: nowrap; }
@@ -86,7 +87,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- Bar ---------- */
 .top { position: sticky; top: 0; z-index: 10; height: var(--bar); padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--g-950); }
 .top a { text-decoration: none; display: inline-flex; align-items: center; min-height: 2.75rem; }
-.me { font: 650 1.1875rem/1 var(--show); font-stretch: 85%; letter-spacing: -.01em; white-space: nowrap; gap: .6rem; }
+.me { font: 650 1.1875rem/1 var(--brand); font-stretch: 85%; letter-spacing: -.01em; white-space: nowrap; gap: .6rem; }
 .me svg { color: var(--sun); transition: transform .6s var(--out); }
 .me:hover svg { transform: rotate(120deg); }
 .top nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); }
@@ -110,7 +111,7 @@ h1 { font-size: var(--t-h1); line-height: .84; letter-spacing: -.03em; }
 .float { position: absolute; inset: 0; container-type: size; pointer-events: none; }
 .raft { --rw: max(100cqw, 177.78cqh); position: absolute; left: 50%; bottom: 0; width: var(--rw); aspect-ratio: 16 / 9; transform: translateX(-50%); }
 .lily { --d: calc(var(--rw) * var(--w)); position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: var(--d); height: calc(var(--d) * .42); transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center; pointer-events: auto; text-decoration: none; color: #0e2418; }
-.lily span { font: 700 max(.8125rem, calc(var(--d) * .118)) / .98 var(--show); font-stretch: 80%; text-align: center; text-wrap: balance; max-width: 78%; text-shadow: 0 1px 0 rgb(226 246 190 / .6); transform: perspective(40rem) rotateX(32deg); transition: transform .3s var(--out); }
+.lily span { font: 700 max(.8125rem, calc(var(--d) * .118)) / .98 var(--brand); font-stretch: 80%; text-align: center; text-wrap: balance; max-width: 78%; text-shadow: 0 1px 0 rgb(226 246 190 / .6); transform: perspective(40rem) rotateX(32deg); transition: transform .3s var(--out); }
 h1 { text-shadow: none; filter: drop-shadow(0 0 .9rem rgb(10 24 22 / .55)); }
 .l-projects span { translate: -9% 0; font-size: max(.9375rem, calc(var(--d) * .096)); }
 .l-contact span { translate: -4% -2%; font-size: max(.8125rem, calc(var(--d) * .092)); }
@@ -189,12 +190,15 @@ h1 { text-shadow: none; filter: drop-shadow(0 0 .9rem rgb(10 24 22 / .55)); }
 /* CAD sits on pale primed canvas, with the light coming from above */
 .pic.cut { background: url(images/canvas-tile.webp) 0 0 / 420px, radial-gradient(120% 90% at 40% 20%, #f1f3e4, #b7c8b6 75%, #93ab9c); background-blend-mode: soft-light, normal; }
 .pic.cut > img { aspect-ratio: 5 / 4; object-fit: contain; padding: 5%; }
+/* a drawing sheet stays white, like paper on the bench */
+.pic.sheet { background: #fff; }
+.pic.sheet > img { aspect-ratio: 1.414; object-fit: contain; }
 .pic.cut.tall > img { aspect-ratio: 5 / 6; object-fit: contain; padding: 4% 4% 5.5rem; }
 /* The numbers that matter, big enough to skim */
 .spec { display: flex; flex-wrap: wrap; gap: .9rem 2.25rem; margin: .35rem 0; }
 .spec div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .spec dt { font-size: var(--t-small); color: var(--soft); line-height: 1.35; }
-.spec dd { margin: 0; font: 650 clamp(1.625rem, 1.2rem + 1.3vw, 2.375rem)/1.05 var(--show); font-stretch: 80%; color: var(--mark); white-space: nowrap; }
+.spec dd { margin: 0; font: 650 clamp(1.625rem, 1.2rem + 1.3vw, 2.375rem)/1.05 var(--show); font-weight: 700; color: var(--mark); white-space: nowrap; }
 details { border-block: 1px solid var(--line); interpolate-size: allow-keywords; }
 summary { display: flex; justify-content: space-between; align-items: center; min-height: 3.25rem; font-weight: 600; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
@@ -288,6 +292,8 @@ details[open]::details-content { height: auto; }
 .bio { width: min(100vw, calc(var(--u) * 104)); padding: calc(var(--u) * 5) calc(var(--u) * 8) 0 var(--edge); display: grid; gap: calc(var(--u) * 2.6); align-content: center; }
 .bio h2 { font-size: clamp(2.4rem, calc(var(--u) * 10.5), 6rem); max-width: 10ch; }
 .bio p { max-width: 44ch; font-weight: 500; }
+/* the words sit on a calm, painted-over patch so they never fight the brush strokes */
+.bio .note { display: grid; gap: inherit; justify-self: start; max-width: 40rem; margin-left: calc(var(--u) * -2.4); padding: calc(var(--u) * 2.2) calc(var(--u) * 2.4); background: rgb(238 242 226 / .82); border-radius: calc(var(--u) * 1.2); box-shadow: 0 0 calc(var(--u) * 2) calc(var(--u) * .6) rgb(238 242 226 / .82); }
 .bio .lead { max-width: 34ch; line-height: 1.32; }
 
 /* ---------- The side rail: a nut on a lead screw. Press a mark, or drag the nut ---------- */
@@ -329,7 +335,7 @@ details[open]::details-content { height: auto; }
 .card { position: relative; font-style: normal; max-width: 44rem; margin-inline: auto; display: grid; gap: 1rem; }
 .face { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 1.75rem 3.5rem rgb(4 10 12 / .6); }
 .back { font: 500 2.55px/1 var(--font); fill: #14231b; }
-.back .nm { font: 700 5.800px/1 var(--show); font-stretch: 78%; letter-spacing: -.01em; }
+.back .nm { font: 700 5.800px/1 var(--brand); font-stretch: 78%; letter-spacing: -.01em; }
 .back .q { fill: #4a5a4c; }
 .back .lk { font-size: 2.900px; font-weight: 650; }
 .back a:hover .lk, .back a:focus-visible .lk { fill: #8a4b12; text-decoration: underline; }
@@ -402,6 +408,10 @@ details[open]::details-content { height: auto; }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .hero { min-height: 24rem; padding-block: 1.25rem; }
 }
+/* a short, wide window: keep the words clear of the lily pads */
+@media (min-aspect-ratio: 1/1) and (max-height: 820px) { .hello .where { display: none; } .hello .lead { max-width: 36ch; } }
+/* on a narrow phone the class line would sit on the hand, and the resume says it anyway */
+@media (max-width: 480px) and (max-aspect-ratio: 649/1000) { .hello .where { display: none; } }
 @media (max-width: 360px) {
   .top nav { padding-left: .25rem; }
   .top nav a { font-size: .75rem; }

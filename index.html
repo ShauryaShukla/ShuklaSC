@@ -12,7 +12,7 @@
 <link rel="preload" as="image" href="images/pond-tall.webp" media="(max-aspect-ratio: 649/1000)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Tektur:wdth,wght@75..100,500..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Tektur:wdth,wght@75..100,500..800&family=Barlow+Semi+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <!-- With scripts on, the page shows one tab at a time. Without them, everything is on one page. -->
 <script>document.documentElement.classList.add("js")</script>
@@ -60,7 +60,7 @@
   </picture>
   <div class="hello">
     <h1 class="flex">Shaurya Shukla</h1>
-    <p class="lead">I design, build and program robots, from the first sketch to the last line of firmware.</p>
+    <p class="lead">I design, build and program robots, from the first sketch to the last line of firmware. Next I want to build robots that work with people: humanoids, prosthetics and research robots.</p>
     <p class="where">Mechatronics engineering at Texas A&amp;M, class of 2027</p>
   </div>
   <!-- Each link lies on its lily pad in the painting. Where the pads are: .lily in site.css -->
@@ -85,7 +85,7 @@
     <li class="p-robomaster"><a href="#robomaster"><span class="pad"><img src="images/pad-robomaster.webp" width="800" height="800" loading="lazy" alt=""></span><b>RoboMaster drone</b><span class="what">Frame design lead. 20% lighter</span><i>2025</i></a></li>
     <li class="p-bevbot"><a href="#bevbot"><span class="pad"><img src="images/pad-bevbot.webp" width="800" height="800" loading="lazy" alt=""></span><b>BevBot</b><span class="what">A robot that fetches your drink from the fridge</span><i>2026</i></a></li>
     <li class="p-usv"><a href="#usv"><span class="pad"><img src="images/pad-usv.webp" width="800" height="800" loading="lazy" alt=""></span><b>ABS SMART Robotics boat</b><span class="what">First of 8 teams, by 10 seconds</span><i>2024</i></a></li>
-    <li class="p-face"><a href="#face"><span class="pad"><img src="images/pad-face.webp" width="800" height="800" loading="lazy" alt=""></span><b>Face-tracking camera</b><span class="what">OpenCV, an ESP32 and our own PID loop</span><i>2025</i></a></li>
+    <li class="p-face"><a href="#face"><span class="pad"><img src="images/pad-face.webp" width="800" height="800" loading="lazy" alt=""></span><b>Face-tracking camera</b><span class="what">OpenCV, an ESP32 and a PID loop</span><i>2025</i></a></li>
     <li class="p-radar"><a href="#radar"><span class="pad"><img src="images/pad-radar.webp" width="800" height="800" loading="lazy" alt=""></span><b>Radar-scanning drone</b><span class="what">Research. Built from scratch to fly itself with ArduPilot</span><i>Now</i></a></li>
     <li class="p-school"><h3>School projects</h3><p>Three builds from my mechatronics classes.</p></li>
     <li class="p-coil"><a href="#coil"><span class="pad"><img src="images/pad-coil.webp" width="800" height="800" loading="lazy" alt=""></span><b>Coil gun</b><span class="what">Modeled twice, then built and measured</span><i>2025</i></a></li>
@@ -151,7 +151,7 @@
     <p class="when">Senior capstone for Kurtin Robotics, team of five, August 2026 to April 2027</p>
     <p>A mini-fridge-sized machine that pours sodas and mocktails to order for a robotics company in Spring, Texas. Guests pick a drink on a touchscreen, and a PLC chills, measures and pours it. We're in the design phase now, and the build comes next.</p>
     <p><strong>My part:</strong> I'm the project manager. I also lead the dispensing and refrigeration subteams, set the rules we pick parts by, and work on the CAD.</p>
-    <dl class="spec"><div><dt>Ingredient channels</dt><dd>7</dd></div><div><dt>Target for a 12 oz pour</dt><dd>30 s</dd></div><div><dt>Cold tanks held at</dt><dd>1 to 5 °C</dd></div></dl>
+    <dl class="spec"><div><dt>Ingredient channels</dt><dd>7</dd></div><div><dt>Target for a 12 oz pour</dt><dd>30 s</dd></div><div><dt>Target cold-tank temperature</dt><dd>1 to 5 °C</dd></div></dl>
     <details>
       <summary>How it works</summary>
       <h4>Controls</h4>
@@ -201,8 +201,8 @@
     <h3>BevBot, a <span class="nb">drink-fetching</span> robot</h3>
     <p class="when">MXET 300 Mechatronics I, April 2026, team of five</p>
     <p>Say "Bart, Coke" and BevBot drives to the fridge, picks out the right can, lifts it up to you, and later takes the empty to the trash when you say "Bart, trash". We built it for people who can't easily get up for a drink.</p>
-    <p class="win">84% success across every test category.</p>
-    <p><strong>My part:</strong> I designed the pulley for the cascading lift and coded its motor driver.</p>
+    <p class="win">It succeeded 84% of the time in final testing.</p>
+    <p><strong>My part:</strong> Most of my work was the hardware, including the cascading lift. My teammates built the mapping and navigation.</p>
     <details>
       <summary>How it works</summary>
       <h4>Mapping and localization</h4>
@@ -226,7 +226,7 @@
     <h3>ABS SMART Robotics USV</h3>
     <p class="when">Uncrewed boat race, Galveston, February to May 2024</p>
     <p>A 3D-printed race boat painted like a shark. I designed its propulsion on a $100 budget, around one idea: keep the weight low, so the motors always stay under the water.</p>
-    <p class="win">I led the driving team to first of 8 teams, by 10 seconds. We passed all four gates and won the Art &amp; Aesthetics Design Award.</p>
+    <p class="win">I led the driving team to first place out of 8 teams, 10 seconds ahead of second. We passed all four gates and won the Art &amp; Aesthetics Design Award.</p>
     <details>
       <summary>How I designed it</summary>
       <h4>Weight goes low</h4>
@@ -253,7 +253,7 @@
     <h3>Face-tracking drone camera</h3>
     <p class="when">Team lead, team of two, August 2024 to February 2025</p>
     <p>A camera unit that finds a face and keeps it in the middle of the picture. It bolts together from modular parts, so it fits different drones.</p>
-    <p><strong>My part:</strong> I led the team, and we did our own PID tuning to keep the tracking smooth.</p>
+    <p><strong>My part:</strong> I led the team. It was my first PID project, so I learned the tuning as we went and worked on getting the servos to follow the face smoothly.</p>
     <details>
       <summary>How it works</summary>
       <h4>Finding the face</h4>
@@ -274,7 +274,7 @@
       <h3>Radar-scanning drone</h3>
       <p class="when">Research, Fall 2026, in progress</p>
       <p>A drone that carries a radar camera around a structure and scans what you can't see from outside. We're building it from scratch instead of buying a finished airframe.</p>
-      <p><strong>My part:</strong> I have the most drone experience on the team, so I help with the choices that depend on it: which parts to buy, how they connect, and how the flight software is set up.</p>
+      <p><strong>My part:</strong> I'm the team's drone specialist and advise the lead. I pointed us to the flight controller, chose ArduPilot over Betaflight because the drone has to fly itself, and did most of the ArduPilot and radio setup to get it flying. Next semester I'm on autonomous path planning.</p>
       <dl class="spec"><div><dt>Flight software</dt><dd>ArduPilot</dd></div><div><dt>Status</dt><dd>Motors spin</dd></div></dl>
       <details>
         <summary>How it's built</summary>
@@ -294,8 +294,8 @@
     <div class="words">
       <h3>SMART Lab</h3>
       <p class="when">Soft Medical and Adaptable Robotics Technology Lab, August to December 2025</p>
-      <p>I simulated robots in NVIDIA Isaac Sim and RViz, and redesigned an all-terrain vehicle so it maneuvers better. I also contributed to a drone interceptor that detects and neutralizes other aircraft.</p>
-      <p class="tools">NVIDIA Isaac Sim, RViz, vehicle design</p>
+      <p>I did the electrical and hardware work on the lab's interceptor drone, from choosing components to getting it flying. I also brought an all-terrain vehicle back to life with a new microcontroller and rewritten code. The lab simulates its robots in NVIDIA Isaac Sim and RViz, which is where I first worked with robot simulation.</p>
+      <p class="tools">Drone electronics, microcontrollers, embedded code, exposure to NVIDIA Isaac Sim and RViz</p>
     </div>
   </article>
 </div>
@@ -346,17 +346,23 @@
     </div>
   </article>
   <article class="job" id="feeder">
-    <figure class="pic cut" data-model="feeder">
-      <img src="images/still-feeder.webp" width="1400" height="1050" loading="lazy" alt="The pet feeder in CAD: a clear hopper on a cream and green base">
+    <figure class="pic sheet" data-model="feeder">
+      <img src="images/feeder-drawing-1.jpg" width="1800" height="1273" loading="lazy" alt="Sheet 1 of the feeder's drawing set: an exploded view with numbered balloons and a parts list">
       <div class="controls" hidden><label>Cut in half <input type="range" data-cut min="0" max="100" value="0"></label></div>
     </figure>
     <div class="words">
       <h3>Automated pet feeder</h3>
       <p class="when">Fall 2025</p>
-      <p>A timed, motor-driven food dispenser with full engineering drawings and schematics.</p>
-      <p class="tools">Motors, engineering drawings, schematics</p>
+      <p>A timed, servo-driven pet feeder. The real point of the project was the drawing set: five sheets drawn to the standard a machine shop works from.</p>
+      <dl class="spec"><div><dt>Drawing sheets</dt><dd>5</dd></div><div><dt>Parts in the assembly</dt><dd>5</dd></div></dl>
+      <p class="tools">Fusion 360 drawings, section views, dimensioning, parts lists, Arduino, servo</p>
     </div>
     <div class="shots">
+      <a style="--ar:1.414" href="images/feeder-drawing-1.jpg"><img src="images/small/feeder-drawing-1.jpg" width="900" height="636" loading="lazy" alt="Sheet 1: exploded view with a parts list"><span>Exploded view and parts list</span></a>
+      <a style="--ar:1.414" href="images/feeder-drawing-2.jpg"><img src="images/small/feeder-drawing-2.jpg" width="900" height="636" loading="lazy" alt="Sheet 2: front, top and bottom views with a section cut through the servo and the disc"><span>Section A-A through the servo and the disc</span></a>
+      <a style="--ar:1.414" href="images/feeder-drawing-3.jpg"><img src="images/small/feeder-drawing-3.jpg" width="900" height="636" loading="lazy" alt="Sheet 3: the lower housing with its dimensions"><span>Lower housing, dimensioned</span></a>
+      <a style="--ar:1.414" href="images/feeder-drawing-4.jpg"><img src="images/small/feeder-drawing-4.jpg" width="900" height="636" loading="lazy" alt="Sheet 4: the two-lobed dispensing disc with its dimensions"><span>The dispensing disc, dimensioned</span></a>
+      <a style="--ar:1.414" href="images/feeder-drawing-5.jpg"><img src="images/small/feeder-drawing-5.jpg" width="900" height="636" loading="lazy" alt="Sheet 5: the upper housing and silo seat with its dimensions"><span>Upper housing, dimensioned</span></a>
       <a style="--ar:0.75" href="images/feeder-cad.jpg"><img src="images/small/feeder-cad.jpg" width="640" height="853" loading="lazy" alt="The pet feeder's exploded view in CAD"><span>The exploded view in CAD</span></a>
     <a style="--ar:0.75" href="images/feeder-printed.jpg"><img src="images/small/feeder-printed.jpg" width="640" height="853" loading="lazy" alt="The 3D-printed pet feeder parts"><span>The printed parts</span></a>
       <a style="--ar:1.333" href="images/feeder-electronics.jpg"><img src="images/small/feeder-electronics.jpg" width="640" height="480" loading="lazy" alt="The Arduino, motor driver and servo"><span>The Arduino, driver board and servo</span></a>
@@ -394,9 +400,9 @@
       <div>
         <h3>Soft Medical and Adaptable Robotics Technology (SMART) Lab</h3>
         <ul>
-          <li>Simulated robots in NVIDIA Isaac Sim and RViz to develop and test autonomous algorithms.</li>
-          <li>Redesigned an all-terrain vehicle platform to maneuver better.</li>
-          <li>Contributed to a drone interceptor for aerial detection and neutralization.</li>
+          <li>Did the electrical and hardware work on an interceptor drone built to detect and stop other aircraft, from parts selection to first flights.</li>
+          <li>Revived an all-terrain vehicle: new microcontroller, rewritten code and mechanical fixes.</li>
+          <li>Worked alongside the lab's robot simulation in NVIDIA Isaac Sim and RViz.</li>
         </ul>
       </div>
     </li>
@@ -414,15 +420,15 @@
       <div>
         <h3>Propulsion design, ABS SMART Robotics USV Race</h3>
         <ul>
-          <li>Designed the motor mount and propulsion on a $100 budget, and led the driving team to first of 8. <a href="#usv">See the boat</a></li>
+          <li>Designed the motor mount and propulsion on a $100 budget, and led the driving team to first place out of 8. <a href="#usv">See the boat</a></li>
         </ul>
       </div>
     </li>
     <li id="ftc" data-stop="FTC robotics">
-      <p class="when">High school</p>
+      <p class="when">2021 to 2023<br>High school, vice president in senior year</p>
       <div>
         <h3>Vice president and head of business, Robo Lobos FTC</h3>
-        <p class="win">2023 UIL state champions in FIRST Tech Challenge, conference 5A.</p>
+        <p class="win">2023 UIL state champions in FIRST Tech Challenge, conference 5A, and 7th in the world that year.</p>
         <ul>
           <li>Got FTC team 14361 up and running, and kept it running, so the engineering leads could focus on the robot and always had the materials and funding they needed.</li>
           <li>Wrote the sponsorship applications.</li>
@@ -453,8 +459,10 @@
       <div class="water" aria-hidden="true"><img src="images/long-1.webp" width="2000" height="1200" alt="" loading="lazy"><img src="images/long-2.webp" width="2000" height="1200" alt="" loading="lazy"><img src="images/long-3.webp" width="2000" height="1200" alt="" loading="lazy"></div>
       <section class="stop bio" id="me" data-stop="Me">
         <h2 class="flex" id="about-title">I build robots, and I love mechs</h2>
-        <p class="lead">I'm from Austin, Texas, and I study mechatronics at Texas A&amp;M. I like taking a machine from the first sketch through design, fabrication, programming and testing.</p>
-        <p>The things I care about most are manipulation, prosthetics, autonomous machines, drones, and how people and machines work together. Right now I'm learning ROS2 and working with a UR3 arm.</p>
+        <div class="note">
+          <p class="lead">I'm from Austin, Texas, and I study mechatronics at Texas A&amp;M. I like taking a machine from the first sketch through design, fabrication, programming and testing.</p>
+          <p>The things I care about most are manipulation, prosthetics, autonomous machines, drones, and how people and machines work together. Right now I'm learning ROS2 and working with a UR3 arm.</p>
+        </div>
       </section>
       <section class="stop" id="lab" data-stop="In the lab" style="--len:90">
         <h3>In the lab</h3>
