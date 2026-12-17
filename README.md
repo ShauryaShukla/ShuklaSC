@@ -1,30 +1,22 @@
-# Shaurya Shukla – Portfolio
+# Shaurya Shukla, portfolio
 
-A plain HTML/CSS site (no build step) for GitHub Pages.
+Plain HTML, CSS and JavaScript with no build step, published by GitHub Pages from `main` at https://shauryashukla.github.io/ShuklaSC/
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home page |
-| `projects.html` | Projects page |
-| `about.html` | About Me page |
-| `style.css` | Shared styles for all pages (colors are at the top) |
+| `index.html` | The whole site. Each `<section class="tab">` is one tab: home, projects, experience, about, resume, contact. Edit the words here. |
+| `site.css` | The look. Colors, type sizes and spacing are named at the top. |
+| `site.js` | The tabs, the water on the painting, the side rail, the walk along the About painting, the picture viewer and 3D on request. Without it the site is one long page. |
+| `Shaurya-Shukla-Resume.pdf` | The resume on the Resume tab. `images/resume-page.webp` is a picture of it, so replace both together. |
+| `shaurya-shukla.vcf` | The contact that "Save my contact" downloads. |
+| `images/`, `images/small/` | Photos, and a 640-pixel-wide copy of each for small screens and thumbnails. |
+| `models/` | The Fusion models, loaded only when someone presses "Turn it in 3D". |
+| `office.html`, `office/` | The 3D office. It works, but the site does not link to it. Its computer shows `index.html`. |
 
-## Editing in VS Code
+## Changing things
 
-1. In VS Code, open the Command Palette (`Ctrl+Shift+P`, or `Cmd+Shift+P` on Mac) and run **Git: Clone**.
-2. Paste `https://github.com/ShauryaShukla/ShuklaSC` and pick a folder.
-3. Open `index.html` and preview it: right-click the file in the Explorer and choose **Reveal in File Explorer / Finder**, then double-click it to open it in your browser. (Optional: install the **Live Server** extension and click **Go Live** to get auto-refresh as you edit.)
-4. When you're done, use the **Source Control** tab to commit and push.
-
-### Adding a page
-
-1. Copy `about.html` to a new file, for example `contact.html`.
-2. Add a tab for it in the `<ul class="tabs">` list in **every** page.
-3. In the new page, move `class="active"` onto its own tab.
-
-## Turning on GitHub Pages
-
-1. On GitHub, open the repo and go to **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-3. Choose branch **main** and folder **/ (root)**, then **Save**.
-4. After a minute or two the site is live at https://shauryashukla.github.io/ShuklaSC/
+- **A photo:** save it in `images/`, save a 640-pixel-wide copy with the same name in `images/small/`, then change the name in `index.html`.
+- **A project:** copy one `<article class="job">` block, change its `id` and its `data-stop` (the name on the side rail), and add a line for it to the list under "Projects". Its round painting is `images/pad-<id>.webp`.
+- **An About photo:** each one says where it hangs: `--x` across, `--y` down, `--w` how wide. The painting is 100 tall.
+- **Preview:** open `index.html` in VS Code with the Live Server extension and press **Go Live**.
+- **Publish:** commit and push to `main`. The live site updates a minute or two later.

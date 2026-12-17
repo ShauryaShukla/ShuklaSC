@@ -14,10 +14,7 @@ import { buildCake, ICINGS, TOOLS } from "./cake.js";
 import { buildWok, FOOD } from "./wok.js";
 import { buildEasel } from "./easel.js";
 import { buildPalette } from "./palette.js";
-import { demos, startDemos } from "./demos.js";
 import { makeHand } from "./hand.js";
-import { startHandView } from "./handview.js";
-import { startModelView } from "./modelview.js";
 import { buildClaw, buildChess, CLAW_AT, CHESS_AT } from "./games.js";
 import { makeModel } from "./models.js";
 
@@ -114,93 +111,13 @@ function screenView() {
   return { at: look.clone().add(v(0, 0, dist)), look, fov: SCREEN_FOV };
 }
 
-// ---------- Tabs and the project list on the computer ----------
+// ---------- What the computer shows: the main site (index.html), in a frame ----------
 
-const tabs = [...pcEl.querySelectorAll("[role=tab]")];
-function openTab(tab, focus) {
-  tabs.forEach((t) => {
-    const on = t === tab;
-    t.setAttribute("aria-selected", on);
-    t.tabIndex = on ? 0 : -1;
-    $(t.getAttribute("aria-controls")).classList.toggle("on", on);
-  });
-  if (focus) tab.focus();
-  // On the reading site a new tab starts at its top
-  if (body.classList.contains("plain") && scrollY > 0) scrollTo({ top: 0 });
-}
-tabs.forEach((t, i) => {
-  t.addEventListener("click", () => openTab(t));
-  t.addEventListener("keydown", (e) => {
-    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (d) openTab(tabs[(i + d + tabs.length) % tabs.length], true);
-  });
-});
-openTab(tabs[0]);
-
-pcEl.querySelectorAll("canvas[data-demo]").forEach((c) => (c.parentElement.querySelector("figcaption").textContent = demos[c.dataset.demo].hint));
-const runDemos = startDemos(pcEl, still);
-const thumbs = {};
-pcEl.querySelectorAll("canvas[data-thumb]").forEach((t) => (thumbs[t.dataset.thumb] = t));
-// Small pictures for the strip at the bottom of the projects
-pcEl.querySelectorAll("canvas[data-demo]").forEach((c) => thumbs[c.dataset.demo].getContext("2d").drawImage(c, 0, 0, 192, 144));
-// Projects shown with a photo get that photo in the strip
-for (const [id, t] of Object.entries(thumbs)) {
-  const img = $(id)?.querySelector(".show.photo img");
-  if (img) img.decode().then(() => { const k = Math.max(192 / img.naturalWidth, 144 / img.naturalHeight), w = 192 / k, h = 144 / k; t.getContext("2d").drawImage(img, (img.naturalWidth - w) / 2, (img.naturalHeight - h) * 0.4, w, h, 0, 0, 192, 144); }).catch(() => {});
-}
-const handCanvas = $("hand-view");
-const runHand = startHandView(handCanvas, [...pcEl.querySelectorAll("#hand .poses button")], still, (c) => {
-  const s = Math.min(c.width / 4, c.height / 3) * 0.78;
-  thumbs.hand.getContext("2d").drawImage(c, c.width / 2 - s * 2, c.height * 0.04, s * 4, s * 3, 0, 0, 192, 144);
-});
-let handSeen = false;
-new IntersectionObserver((es) => (handSeen = es[es.length - 1].isIntersecting)).observe(handCanvas);
-// The other Fusion models: each one draws only while you can see it
-const views = [...pcEl.querySelectorAll("canvas[data-model]")].map((c) => {
-  const id = c.closest(".project").id;
-  const view = { seen: false, run: startModelView(c, c.dataset.model, c.parentElement.querySelector("[data-apart]"), still, (cv) => {
-    const s = Math.min(cv.width / 4, cv.height / 3);
-    thumbs[id].getContext("2d").drawImage(cv, cv.width / 2 - s * 2, cv.height / 2 - s * 1.5, s * 4, s * 3, 0, 0, 192, 144);
-  }) };
-  new IntersectionObserver((es) => (view.seen = es[es.length - 1].isIntersecting)).observe(c);
-  return view;
-});
-function runPage(dt) {
-  if (mode === "screen") markProject();
-  runDemos(dt);
-  if (handSeen) runHand(dt);
-  views.forEach((v) => v.seen && v.run(dt));
-}
-
-const links = [...pcEl.querySelectorAll(".pc-index a")];
-const feed = pcEl.querySelector("#pane-projects .pc-scroll");
-const projectOf = (a) => $(a.hash.slice(1));
-let current = null;
-function markProject() {
-  let now = links[0];
-  links.forEach((a) => { if (projectOf(a).offsetTop - feed.offsetTop - feed.clientHeight * 0.4 <= feed.scrollTop) now = a; });
-  if (now === current) return;
-  current = now;
-  links.forEach((a) => {
-    if (a === now) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-    projectOf(a).classList.toggle("here", a === now);
-  });
-  const bar = now.parentElement;
-  if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: now.offsetLeft - bar.offsetLeft - 20, behavior: still ? "auto" : "smooth" });
-}
-links.forEach((a) => a.addEventListener("click", (e) => {
-  e.preventDefault();
-  showProject(a.hash.slice(1));
+const site = pcEl.querySelector("iframe");
+site.src = site.dataset.src;
+site.addEventListener("load", () => site.contentWindow.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !site.contentDocument.querySelector("dialog[open]")) back();
 }));
-function showProject(id) {
-  if (body.classList.contains("plain")) { $(id).scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); return; }
-  feed.scrollTop = $(id).offsetTop - feed.offsetTop;
-}
-feed.addEventListener("scroll", markProject);
-const clockEl = pcEl.querySelector(".pc-clock");
-const tellTime = () => (clockEl.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }));
-tellTime();
-setInterval(tellTime, 20000);
 
 // ---------- Places ----------
 
@@ -433,8 +350,7 @@ function enter(next, what) {
       pcEl.classList.remove("boot");
       void pcEl.offsetWidth;
       pcEl.classList.add("boot");
-      pcEl.querySelector(".pc-pane.on .pc-scroll").focus({ preventScroll: true });
-      markProject();
+      site.focus({ preventScroll: true });
     }
     if (next === "note") {
       note.innerHTML = "<h2></h2><p></p>";
@@ -592,7 +508,6 @@ function clearKeys() { Object.keys(keys).forEach((k) => (keys[k] = false)); stic
 const moveKeys = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "ShiftLeft"]);
 
 addEventListener("keydown", (e) => {
-  if (body.classList.contains("plain")) return;
   if (e.key === "Escape") { back(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target.matches("input, select, [role=tab]") || mode === "screen" || mode === "card") return;
@@ -861,7 +776,6 @@ function frame() {
 
 function tick(raw) {
   const dt = Math.min(raw, 0.06);
-  if (body.classList.contains("plain")) { runPage(dt); return; }
 
   const input = { forward: 0, side: 0, up: 0, turn: 0 };
   if (mode === "drone" && !tween) {
@@ -897,7 +811,6 @@ function tick(raw) {
     camera.updateProjectionMatrix();
   } else if (mode === "wok") follow(wok.view(tall), dt, 3);
 
-  if (mode === "screen" && !tween) runPage(dt);
   if (busy || shadows) renderer.shadowMap.needsUpdate = true;
   camera.updateMatrixWorld();
   const same = camera.matrixWorld.equals(lastCam);
@@ -929,41 +842,17 @@ function resize() {
   cssRenderer.setSize(innerWidth, innerHeight);
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
-  if (!body.classList.contains("plain")) fitScreen();
+  fitScreen();
   if (!tween && !["walk", "golf", "drone"].includes(mode)) fly(poseFor(mode, inside), 0);
   dirty = true;
 }
 addEventListener("resize", resize);
 
-// ---------- Plain page or office ----------
-
-function setPlain(on) {
-  if (on) {
-    if (cssObj) cssScene.remove(cssObj);
-    cssObj = null;
-    enter("walk");
-    tween = null;
-    pcEl.inert = false;
-    pcEl.style.cssText = "";
-    body.insertBefore(pcEl, $("hud"));
-  }
-  body.classList.toggle("plain", on);
-  body.classList.toggle("office", !on);
-  $("plain-toggle").textContent = on ? "Walk around the office" : "Read without 3D";
-  scrollTo(0, 0);
-  if (!on) {
-    mountScreen();
-    pcEl.inert = true;
-    resize();
-    setHint(START_HINT);
-  }
-}
-$("plain-toggle").addEventListener("click", () => setPlain(!body.classList.contains("plain")));
-
 enter("walk");
-setPlain(false);
-// index.html?read opens straight on the reading site (a link you can share)
-if (new URLSearchParams(location.search).has("read")) setPlain(true);
+mountScreen();
+pcEl.inert = true;
+resize();
+setHint(START_HINT);
 // Come in from a little higher up
 camera.position.set(0.15, 2.3, 3.75);
 camera.quaternion.copy(facing(camera.position, v(0, 0.7, -2.5)));
@@ -976,4 +865,4 @@ document.fonts.ready.then(() => (dirty = true));
 frame();
 
 // For checking the site by hand in the browser console
-window.office = { claw, chess, golf, drone, cake, wok, easel, palette, outside, player, camera, HOME, enter, go, tick, showProject, fly, setNight, room, get mode() { return mode; }, get tween() { return !!tween; }, draw: () => renderer.info.render.calls };
+window.office = { claw, chess, golf, drone, cake, wok, easel, palette, outside, player, camera, HOME, enter, go, tick, fly, setNight, room, get mode() { return mode; }, get tween() { return !!tween; }, draw: () => renderer.info.render.calls };

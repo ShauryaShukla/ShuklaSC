@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shaurya Shukla's office</title>
+<meta name="description" content="Walk around Shaurya Shukla's office: robotics projects on the computer, a putting green, a drone on the workbench and an easel you can paint on.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b3026">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="office/office.css">
+<script>document.documentElement.classList.add("loading");setTimeout(()=>document.documentElement.classList.remove("loading"),8000)</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="office">
+
+<!-- The 3D office is drawn in here -->
+<div id="stage"></div>
+
+<!-- The computer on the desk shows the main site itself (index.html), so the two always match -->
+<main id="computer"><iframe src="about:blank" data-src="index.html" title="Shaurya Shukla's site, on the office computer"></iframe></main>
+
+<!-- ========== Controls drawn over the office ========== -->
+<div id="hud">
+  <p id="who"><strong>Shaurya Shukla</strong><span>Mechatronics engineering student, Texas A&amp;M</span></p>
+  <a id="plain-toggle" href="index.html">Leave the office</a>
+  <button id="time-toggle" type="button" aria-label="Change to night">Night</button>
+  <button id="back" type="button" hidden>Step back</button>
+
+  <nav id="places" aria-label="Places in the office">
+    <button id="places-toggle" type="button" aria-expanded="false" aria-controls="places-list">Go to</button>
+    <div id="places-list">
+      <button type="button" data-go="computer">Computer</button>
+      <button type="button" data-go="card">Contact card</button>
+      <button type="button" data-go="golf">Putting green</button>
+      <button type="button" data-go="drone">Workbench</button>
+      <button type="button" data-go="easel">Easel</button>
+      <button type="button" data-go="cake">Cake</button>
+      <button type="button" data-go="wok">Wok</button>
+      <button type="button" data-go="shelf">Shelf</button>
+      <button type="button" data-go="claw">Claw machine</button>
+      <button type="button" data-go="chess">Chess</button>
+    </div>
+  </nav>
+
+  <button id="prompt" type="button" hidden></button>
+  <p id="hint" role="status"></p>
+
+  <div id="deskbar" class="toolbar" hidden>
+    <button type="button" data-go="screen">Use the computer</button>
+    <button type="button" data-go="card">Take a card</button>
+  </div>
+
+  <div id="golfbar" class="toolbar" hidden>
+    <span id="golf-hole"></span><span id="golf-score"></span>
+    <button type="button" id="golf-next">Next hole</button>
+  </div>
+
+  <div id="dronebar" class="toolbar" hidden>
+    <span id="drone-status"></span>
+    <button type="button" id="drone-out">Fly the course outside</button>
+    <button type="button" id="drone-in" hidden>Back inside</button>
+  </div>
+
+  <div id="cakebar" class="toolbar" hidden>
+    <div id="cake-tools" class="pick" role="group" aria-label="Decorating tools"></div>
+    <div id="cake-colors" class="swatches" role="group" aria-label="Icing colors"></div>
+    <button type="button" id="cake-ice">Ice the cake</button>
+    <label>Layers <select id="cake-tiers"><option>1</option><option selected>2</option><option>3</option></select></label>
+    <button type="button" id="cake-blow">Blow out candles</button>
+    <button type="button" id="cake-undo">Undo</button>
+    <button type="button" id="cake-clear">Start over</button>
+    <button type="button" class="swap" data-go="wok">Cook instead</button>
+  </div>
+
+  <div id="wokbar" class="toolbar" hidden>
+    <button type="button" id="wok-cut">Cut</button>
+    <div id="wok-foods"></div>
+    <label id="wok-heat-label">Heat <input id="wok-heat" type="range" min="0" max="100" value="70"></label>
+    <button type="button" id="wok-toss">Toss</button>
+    <button type="button" id="wok-plate">Plate it</button>
+    <button type="button" id="wok-again">Cook again</button>
+    <button type="button" class="swap" data-go="cake">Decorate instead</button>
+  </div>
+
+  <div id="clawbar" class="toolbar" hidden>
+    <span id="claw-status"></span>
+    <button type="button" id="claw-drop">Drop the claw</button>
+  </div>
+
+  <div id="chessbar" class="toolbar" hidden>
+    <span id="chess-status"></span>
+    <button type="button" id="chess-new">New game</button>
+  </div>
+
+  <div id="paintbar" class="toolbar" hidden>
+    <div id="brushes" class="pick" role="group" aria-label="Brushes">
+      <button type="button" data-brush="round" aria-pressed="true">Round</button>
+      <button type="button" data-brush="bristle" aria-pressed="false">Bristle</button>
+      <button type="button" data-brush="soft" aria-pressed="false">Soft</button>
+    </div>
+    <label>Size <input id="brush" type="range" min="3" max="80" value="16"></label>
+    <button type="button" id="paint-undo">Undo</button>
+    <button type="button" id="paint-reset">Start over</button>
+    <button type="button" id="paint-save">Save picture</button>
+    <button type="button" id="palette-toggle" aria-expanded="false" aria-controls="palette">Colors</button>
+  </div>
+  <div id="palette" hidden></div>
+
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <div id="lift" hidden>
+    <button type="button" data-lift="1" aria-label="Fly up">Up</button>
+    <button type="button" data-lift="-1" aria-label="Fly down">Down</button>
+  </div>
+</div>
+
+<!-- The contact card you take from the holder -->
+<div id="card" role="dialog" aria-label="Contact card" hidden>
+  <div class="card-face">
+    <p class="card-name">Shaurya Shukla</p>
+    <p>Mechatronics engineering, Texas A&amp;M<br>Robotics and automation</p>
+    <ul>
+      <li><a href="mailto:shuklasc01@gmail.com">shuklasc01@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/shukla-shaurya" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/ShauryaShukla" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- A note that appears beside the cake and the shelf -->
+<div id="note" role="status" hidden></div>
+
+<script type="module" src="office/main.js"></script>
+</body>
+</html>

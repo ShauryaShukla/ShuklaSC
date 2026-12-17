@@ -504,3 +504,9 @@ body:not(.plain) #pane-experience .project > .shots, body:not(.plain) #pane-abou
 body.plain #pane-about .clip { width: 170px; }
 body:not(.plain) .clip { margin-left: clamp(18px, 3.4cqi, 46px); }
 body:not(.plain) #pane-projects .clip { margin-left: 0; }
+
+/* ---------- The computer shows the main site in a frame ---------- */
+#computer { display: block; background: #121d16; }
+#computer iframe { display: block; width: 100%; height: 100%; border: 0; }
+#plain-toggle { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 4px; background: var(--g-50); color: var(--g-900); font-weight: 600; }
+body.at-screen #plain-toggle { display: none; }
